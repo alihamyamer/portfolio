@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import mammoth from 'mammoth';
@@ -36,6 +37,39 @@ function parseCliArgs(argv: string[]): CliArgs {
   return { validateOnly, explicitFile };
 }
 
+const EXTENSION_PRIORITY: Record<string, number> = {
+  '.pdf': 4,
+  '.docx': 3,
+  '.md': 2,
+  '.txt': 1,
+};
+
+function getEffectiveModifiedMs(fullPath: string): number {
+  const stats = fs.statSync(fullPath);
+  try {
+    const statusOut = execFileSync(
+      'git',
+      ['status', '--porcelain', '--', fullPath],
+      { cwd: ROOT_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ).trim();
+    if (statusOut.length > 0) {
+      return stats.mtimeMs;
+    }
+    const logOut = execFileSync(
+      'git',
+      ['log', '-1', '--format=%ct', '--', fullPath],
+      { cwd: ROOT_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+    ).trim();
+    const commitEpochSec = Number(logOut);
+    if (Number.isFinite(commitEpochSec) && commitEpochSec > 0) {
+      return commitEpochSec * 1000;
+    }
+  } catch {
+    // Fall back to filesystem mtime outside a git repository
+  }
+  return stats.mtimeMs;
+}
+
 function findLatestResumeFile(explicitFile?: string): string {
   if (explicitFile) {
     const resolved = path.resolve(ROOT_DIR, explicitFile);
@@ -60,11 +94,18 @@ function findLatestResumeFile(explicitFile?: string): string {
     })
     .map((entry) => {
       const fullPath = path.join(RESUME_DIR, entry);
-      const stats = fs.statSync(fullPath);
-      return { fullPath, mtimeMs: stats.mtimeMs };
+      const ext = path.extname(entry).toLowerCase();
+      return {
+        fullPath,
+        isFile: fs.statSync(fullPath).isFile(),
+        modifiedMs: getEffectiveModifiedMs(fullPath),
+        extPriority: EXTENSION_PRIORITY[ext] || 0,
+      };
     })
-    .filter((item) => fs.statSync(item.fullPath).isFile())
-    .sort((a, b) => b.mtimeMs - a.mtimeMs);
+    .filter((item) => item.isFile)
+    .sort(
+      (a, b) => b.modifiedMs - a.modifiedMs || b.extPriority - a.extPriority
+    );
 
   if (candidates.length === 0) {
     throw new Error(
