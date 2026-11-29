@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-11-28",
+  "lastUpdated": "2026-11-29",
   "whoIAm": {
     "paragraphs": [
-      "I'm Ali Abuelnasr — an Applied AI & Data Analyst and Workflow Automation Specialist based in Vancouver, Canada. I have a \"builder-teacher\" mindset, bridging the gap between complex technical concepts and business users.",
-      "I'm experienced in reverse-engineering legacy workflows to build scalable, automated solutions that empower teams. My passion is in Applied AI — moving beyond prompt engineering to build semantic search tools, data visualizations, and automated pipelines that drive internal efficiency and revenue growth.",
+      "I'm Ali Abuelnasr — an Applied AI Builder and Agentic Workflows Specialist based in Vancouver, Canada. I have a \"teach and do\" mindset, scoping problems with executives, mapping underlying processes, and shipping agents and automations that people actually adopt.",
+      "I'm experienced deploying LLM-powered workflows, data pipelines, and shared agent tooling across organizations. My passion is in turning one-off builds into reusable patterns — whether that's designing semantic search tools, building production agents in Gumloop, or reverse-engineering legacy workflows into scalable automated solutions that drive efficiency and revenue growth.",
       "Outside of work, I'm training for my next triathlon and exploring the trails on the North Shore. I'm also a Big Brother mentor with Big Brothers Vancouver, supporting youth through connection and mentorship."
     ]
   },
@@ -12,9 +12,10 @@
       "title": "Core Competencies",
       "variant": "highlight",
       "skills": [
-        "Stakeholder Discovery",
-        "AI Enablement",
-        "Process Architecture",
+        "Agent Design & Deployment",
+        "Process Mapping",
+        "Executive Stakeholder Discovery",
+        "AI Enablement & Training",
         "Rapid Prototyping"
       ]
     },
@@ -22,25 +23,38 @@
       "title": "Data & Tools",
       "variant": "neutral",
       "skills": [
-        "AI & Automations",
-        "SQL",
+        "Gumloop",
+        "LLM Workflows",
+        "Git",
         "Python",
+        "SQL",
+        "BigQuery",
+        "Twilio",
         "AWS",
-        "Microsoft Office",
         "Power Query"
       ]
     }
   ],
   "experience": [
     {
+      "role": "AI Operations Engineer",
+      "company": "Invoca",
+      "location": "Remote",
+      "period": "Mar 2026 - Present",
+      "highlights": [
+        "Mapped a fragmented feedback process with no centralized tracking, then independently designed, built, and deployed an automated \"secret shopper\" system end-to-end, giving customers one pipeline to submit and track responses. Connected Twilio (automated call/SMS collection) and BigQuery (structured storage and trend analysis), growing weekly responses from 20 to 40+ and cutting tracking time by 73%.",
+        "Designed and deployed an internal AI library adopted by 300+ employees, version-controlling prompts, scripts, and agents in Git so teams could discover, reuse, and extend each other's work. Cut tool-sharing time, reduced duplicate builds, and scaled the org to 350+ shared agents and tools."
+      ]
+    },
+    {
       "role": "Strategy & Data Analyst",
       "company": "Arc'teryx",
       "location": "North Vancouver",
-      "period": "Jun 2025 - Present",
+      "period": "Jun 2025 - Mar 2026",
       "highlights": [
-        "Prototyped a \"Similarity Index\" recommendation engine to solve cold-start problems for new product launches, using AI to semantically embed product descriptions so the merchandising team could identify historical benchmarks without manual tagging.",
-        "Built a signal detection pipeline monitoring target subreddits, Yelp reviews, and Google reviews. Translated sell-through signals into actionable insights, enabling the team to reallocate 1,200 units and improve DTC conversion by 3% YoY.",
-        "Reverse-engineered a brittle network of legacy Excel reports and rebuilt the logic using Power Query — transforming a manual 4-hour weekly process into a one-click refresh pipeline, reducing error rates by near-100% and freeing 150+ hours/year."
+        "Built and deployed Gumloop agents for non-technical Marketing and Wholesale teams, creating a signal-detection pipeline that monitors target subreddits, Yelp, and Google reviews, and coached stakeholders to interpret and act on its output.",
+        "Prototyped and built a \"Similarity Index\" recommendation engine to solve cold-start problems for new product launches. Used LLM embeddings of product descriptions so merchandisers could find relevant historical benchmarks without manual tagging.",
+        "Reverse-engineered a brittle network of legacy Excel reports and rebuilt the logic in Power Query, turning a manual 4-hour weekly process into a one-click pipeline, nearly eliminating errors and freeing 150+ hours/year."
       ]
     },
     {
@@ -49,9 +63,9 @@
       "location": "Vancouver",
       "period": "May 2024 - Jun 2025",
       "highlights": [
-        "Identified a recurring administrative bottleneck and automated data extraction using AWS tools, returning 40 minutes per day to frontline leaders so they could focus on high-value coaching.",
-        "Led the discovery and design of a new equipment checkout tool — conducted user interviews, built the logic, and managed rollout. Achieved 40+ user adoption and increased equipment return rates by 30%.",
-        "Implemented a SQL-based predictive staffing model that reduced operational costs by 18%, translating complex outputs into simple daily plans for shift managers."
+        "Identified an administrative bottleneck for frontline leaders and automated data extraction and processing with AWS, returning 40 minutes per day to each leader for coaching.",
+        "Led discovery, build, and rollout of an equipment checkout tool from user interviews to deployment, reaching 40+ active users and raising return rates by 30%.",
+        "Implemented a SQL-based staffing model that cut operational costs by 18%, translating its outputs into simple daily plans shift managers could act on."
       ]
     }
   ],
@@ -72,13 +86,13 @@
       "role": "Big Brother Mentor",
       "organization": "Big Brothers Vancouver",
       "period": "2025 - Present",
-      "description": "Supporting youth through a one-to-one mentorship relationship built on trust, connection, and fun. Organizing weekly outings to foster empowerment and autonomy."
+      "description": "Mentor a youth one-to-one through weekly outings that build trust, autonomy, and confidence."
     },
     {
-      "role": "Co-Chair, Relay For Life",
-      "organization": "Canadian Cancer Society",
+      "role": "Co-Chair",
+      "organization": "Relay For Life",
       "period": "Sep 2021 - May 2022",
-      "description": "Co-led the annual Relay For Life fundraiser, raising over $35K to support the Canadian Cancer Society."
+      "description": "Co-led the annual fundraiser, raising $35K+ for the Canadian Cancer Society."
     }
   ]
 }
