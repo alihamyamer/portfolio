@@ -3,6 +3,12 @@ import PageTransition from '@/components/PageTransition';
 export default function AutomationPage() {
   const automations = [
     {
+      title: 'Resume-to-Portfolio Sync',
+      description: 'Automatically parses updates from my master resume in GitHub Actions using structured LLM extraction, validates the output against a Zod schema and Next.js build, and opens a reviewable Pull Request with a Vercel preview deployment.',
+      status: 'Active',
+      tech: ['GitHub Actions', 'Claude API', 'Zod', 'Vercel'],
+    },
+    {
       title: 'Strava Activity Sync',
       description: 'Automatically pulls training data from Strava every time you open the dashboard. Aggregates by sport, calculates monthly volume, and refreshes tokens seamlessly.',
       status: 'Active',

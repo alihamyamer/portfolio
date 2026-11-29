@@ -1,0 +1,35 @@
+name: Validate About Data & Build
+
+on:
+  pull_request:
+    paths:
+      - 'data/about.json'
+      - 'data/about.ts'
+      - 'lib/about-schema.ts'
+      - 'app/about/**'
+      - 'scripts/sync-about-from-resume.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate data/about.json against Zod schema
+        run: npm run validate:about
+
+      - name: Build Next.js application
+        run: npm run build

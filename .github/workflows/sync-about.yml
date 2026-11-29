@@ -1,0 +1,100 @@
+name: Sync About Data from Resume
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'resume/**'
+      - '!resume/README.md'
+  workflow_dispatch:
+    inputs:
+      resume_file:
+        description: 'Optional relative path to resume file (defaults to newest in resume/)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-about-data
+  cancel-in-progress: true
+
+jobs:
+  sync-about:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Extract and sync About Me data from resume
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          INPUT_RESUME_FILE: ${{ inputs.resume_file }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::error::Missing ANTHROPIC_API_KEY secret. Add it in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          if [ -n "${INPUT_RESUME_FILE:-}" ]; then
+            npm run sync:about -- --file "$INPUT_RESUME_FILE"
+          else
+            npm run sync:about
+          fi
+
+      - name: Check for updates in data/about.json
+        id: diff
+        run: |
+          if git diff --quiet -- data/about.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate schema and verify Next.js production build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run validate:about
+          npm run build
+
+      - name: Prepare Pull Request body
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "## Automated About Me Data Sync"
+            echo ""
+            if [ -f .sync-summary.md ]; then
+              cat .sync-summary.md
+              rm -f .sync-summary.md
+            else
+              echo "Updated \`data/about.json\` from the latest master resume."
+            fi
+            echo ""
+            echo "---"
+            echo "Review the JSON diff and Vercel Preview Deployment \`/about\` page before merging."
+          } > /tmp/sync-about-pr-body.md
+
+      - name: Create or update Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sync-about-data
+          delete-branch: true
+          add-paths: data/about.json
+          commit-message: 'chore(about): sync About Me data from master resume'
+          title: 'chore(about): sync About Me data from master resume'
+          body-path: /tmp/sync-about-pr-body.md
