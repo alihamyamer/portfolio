@@ -8,6 +8,7 @@ on:
       - 'lib/about-schema.ts'
       - 'app/about/**'
       - 'scripts/sync-about-from-resume.ts'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies

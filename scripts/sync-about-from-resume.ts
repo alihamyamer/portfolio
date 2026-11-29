@@ -116,6 +116,16 @@ function findLatestResumeFile(explicitFile?: string): string {
   return candidates[0].fullPath;
 }
 
+function normalizePdfGlyphs(raw: string): string {
+  return raw
+    .replace(/\uE081/g, '(')
+    .replace(/\uE082/g, ')')
+    .replace(/\uE088/g, '-')
+    .replace(/\uE092/g, ':')
+    .replace(/\uE09D/g, '+')
+    .replace(/[\uE000-\uF8FF]/g, '');
+}
+
 async function extractResumeText(filePath: string): Promise<string> {
   const ext = path.extname(filePath).toLowerCase();
   const buffer = fs.readFileSync(filePath);
@@ -124,7 +134,7 @@ async function extractResumeText(filePath: string): Promise<string> {
     const result = await extractText(new Uint8Array(buffer), {
       mergePages: true,
     });
-    return result.text.trim();
+    return normalizePdfGlyphs(result.text).trim();
   }
 
   if (ext === '.docx') {
