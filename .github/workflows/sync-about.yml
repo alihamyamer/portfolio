@@ -40,12 +40,12 @@ jobs:
 
       - name: Extract and sync About Me data from resume
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           INPUT_RESUME_FILE: ${{ inputs.resume_file }}
         run: |
-          if [ -z "${OPENAI_API_KEY:-}" ]; then
-            echo "::error::Missing OPENAI_API_KEY secret. Add it in Settings -> Secrets and variables -> Actions."
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::error::Missing ANTHROPIC_API_KEY secret. Add it in Settings -> Secrets and variables -> Actions."
             exit 1
           fi
           if [ -n "${INPUT_RESUME_FILE:-}" ]; then

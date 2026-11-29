@@ -6,7 +6,7 @@ export default function AutomationPage() {
       title: 'Resume-to-Portfolio Sync',
       description: 'Automatically parses updates from my master resume in GitHub Actions using structured LLM extraction, validates the output against a Zod schema and Next.js build, and opens a reviewable Pull Request with a Vercel preview deployment.',
       status: 'Active',
-      tech: ['GitHub Actions', 'OpenAI Structured Outputs', 'Zod', 'Vercel'],
+      tech: ['GitHub Actions', 'Claude API', 'Zod', 'Vercel'],
     },
     {
       title: 'Strava Activity Sync',

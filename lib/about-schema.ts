@@ -66,10 +66,10 @@ export type WhoIAm = z.infer<typeof WhoIAmSchema>;
 export type AboutData = z.infer<typeof AboutDataSchema>;
 
 /**
- * Strict JSON Schema compatible with OpenAI Structured Outputs (`strict: true`),
+ * Strict JSON Schema used for LLM structured tool/schema extraction,
  * paired with runtime `AboutDataSchema.parse(...)` validation after extraction.
  */
-export const ABOUT_OPENAI_JSON_SCHEMA = {
+export const ABOUT_JSON_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: [

@@ -3,7 +3,7 @@ import path from 'node:path';
 import mammoth from 'mammoth';
 import { extractText } from 'unpdf';
 import {
-  ABOUT_OPENAI_JSON_SCHEMA,
+  ABOUT_JSON_SCHEMA,
   AboutDataSchema,
   type AboutData,
 } from '../lib/about-schema';
@@ -170,14 +170,18 @@ function summarizeChanges(
   ];
 }
 
-interface OpenAIChatCompletionResponse {
-  choices?: Array<{
-    message?: {
-      content?: string | null;
-      refusal?: string | null;
-    };
-  }>;
+interface AnthropicContentBlock {
+  type: string;
+  name?: string;
+  input?: unknown;
+  text?: string;
+}
+
+interface AnthropicMessagesResponse {
+  content?: AnthropicContentBlock[];
+  stop_reason?: string | null;
   error?: {
+    type?: string;
     message?: string;
   };
 }
@@ -187,21 +191,21 @@ async function generateStructuredAboutData(
   currentAbout: AboutData,
   todayIso: string
 ): Promise<AboutData> {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     throw new Error(
-      'OPENAI_API_KEY environment variable is required to run resume extraction.'
+      'ANTHROPIC_API_KEY environment variable is required to run resume extraction.'
     );
   }
 
-  const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  const model = process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5';
   const baseUrl = (
-    process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
+    process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com/v1'
   ).replace(/\/+$/, '');
 
   const systemPrompt = [
     'You maintain the structured JSON data (`data/about.json`) powering a personal portfolio About Me page.',
-    'Given the latest Master Resume text and the existing `data/about.json`, output an updated JSON object adhering strictly to the schema.',
+    'Given the latest Master Resume text and the existing `data/about.json`, call `save_about_data` with an updated JSON object adhering strictly to the schema.',
     '',
     'Rules:',
     '1. Update `experience`, `skillGroups`, `education`, and `volunteering` accurately from facts in the Master Resume. Never fabricate employers, dates, metrics, or credentials.',
@@ -220,47 +224,57 @@ async function generateStructuredAboutData(
     resumeText,
   ].join('\n');
 
-  const response = await fetch(`${baseUrl}/chat/completions`, {
+  const response = await fetch(`${baseUrl}/messages`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       model,
+      max_tokens: 4096,
       temperature: 0.1,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
-      response_format: {
-        type: 'json_schema',
-        json_schema: {
-          name: 'about_data',
-          strict: true,
-          schema: ABOUT_OPENAI_JSON_SCHEMA,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userPrompt }],
+      tools: [
+        {
+          name: 'save_about_data',
+          description:
+            'Output structured About Me portfolio data matching the schema.',
+          input_schema: ABOUT_JSON_SCHEMA,
         },
-      },
+      ],
+      tool_choice: { type: 'tool', name: 'save_about_data' },
     }),
   });
 
-  const payload = (await response.json()) as OpenAIChatCompletionResponse;
+  const payload = (await response.json()) as AnthropicMessagesResponse;
 
   if (!response.ok) {
     const errMsg = payload.error?.message || response.statusText;
-    throw new Error(`OpenAI API error (${response.status}): ${errMsg}`);
+    throw new Error(`Anthropic API error (${response.status}): ${errMsg}`);
   }
 
-  const message = payload.choices?.[0]?.message;
-  if (message?.refusal) {
-    throw new Error(`Model refused structured extraction: ${message.refusal}`);
-  }
-  if (!message?.content) {
-    throw new Error('Model returned empty content.');
+  if (payload.stop_reason === 'max_tokens') {
+    throw new Error(
+      'Anthropic response hit max_tokens before completing structured output.'
+    );
   }
 
-  const parsed: unknown = JSON.parse(message.content);
-  return AboutDataSchema.parse(parsed);
+  const toolUseBlock = payload.content?.find(
+    (block) => block.type === 'tool_use' && block.name === 'save_about_data'
+  );
+  if (!toolUseBlock || toolUseBlock.input === undefined) {
+    throw new Error('Claude did not return a save_about_data tool_use block.');
+  }
+
+  const rawInput: unknown =
+    typeof toolUseBlock.input === 'string'
+      ? JSON.parse(toolUseBlock.input)
+      : toolUseBlock.input;
+
+  return AboutDataSchema.parse(rawInput);
 }
 
 async function main(): Promise<void> {
@@ -283,7 +297,7 @@ async function main(): Promise<void> {
   }
 
   const todayIso = new Date().toISOString().slice(0, 10);
-  console.log('Syncing structured About Me data via OpenAI Structured Outputs...');
+  console.log('Syncing structured About Me data via Anthropic Messages API...');
   const extractedAbout = await generateStructuredAboutData(
     resumeText,
     currentAbout,
