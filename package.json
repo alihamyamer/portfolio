@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "sync:about": "tsx scripts/sync-about-from-resume.ts",
-    "validate:about": "tsx scripts/sync-about-from-resume.ts --validate-only"
+    "validate:about": "tsx scripts/sync-about-from-resume.ts --validate-only",
+    "sync:writing": "tsx scripts/sync-writing.ts",
+    "validate:writing": "tsx scripts/sync-writing.ts --validate-only"
   },
   "dependencies": {
     "lenis": "^1.3.17",
