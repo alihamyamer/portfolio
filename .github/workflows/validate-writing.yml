@@ -1,0 +1,41 @@
+name: Validate Writing Data & Build
+
+on:
+  pull_request:
+    paths:
+      - 'data/writing.json'
+      - 'data/writing.ts'
+      - 'lib/writing-schema.ts'
+      - 'lib/substack.ts'
+      - 'lib/writing.ts'
+      - 'lib/markdown.ts'
+      - 'writing/**'
+      - 'app/writing/**'
+      - 'app/api/writing/**'
+      - 'scripts/sync-writing.ts'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate data/writing.json against Zod schema
+        run: npm run validate:writing
+
+      - name: Build Next.js application
+        run: npm run build

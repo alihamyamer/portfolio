@@ -22,8 +22,14 @@ export default function Home() {
             View Projects
           </Link>
           <Link
+            href="/writing"
+            className="bg-white/5 text-white/90 border border-white/20 px-8 py-3 rounded-full hover:bg-white/10 transition-colors font-medium text-lg inline-block"
+          >
+            Read Writing
+          </Link>
+          <Link
             href="/dashboard"
-            className="bg-white/5 text-white/90 border border-white/20 px-8 py-3 rounded-full hover:bg-white/5 transition-colors font-medium text-lg inline-block"
+            className="bg-white/5 text-white/90 border border-white/20 px-8 py-3 rounded-full hover:bg-white/10 transition-colors font-medium text-lg inline-block"
           >
             Training Dashboard
           </Link>

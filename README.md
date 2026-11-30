@@ -1,6 +1,6 @@
 # Portfolio
 
-A personal portfolio site with a Training Dashboard that connects to Strava and supports Garmin Connect (coming soon).
+A personal portfolio site featuring a Writing section synced with Substack, an automated Resume-to-About sync pipeline, and a Training Dashboard connected to Strava.
 
 ## Getting Started
 
@@ -10,6 +10,22 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) (or the port shown in the terminal).
+
+## Writing & Substack Sync
+
+The `/writing` section automatically stays synced with [Ali's Substack](https://alihamyamer.substack.com):
+
+- **Live ISR Sync**: Fetches recent essays and metadata from Substack's RSS feed and public archive endpoint, revalidating every 15 minutes (with fallback to `data/writing.json`).
+- **On-Demand Refresh**: Click **Sync Substack** on `/writing` or call `POST /api/writing/sync` to refresh immediately.
+- **Repository Snapshot & CI Pipeline**: Run `npm run sync:writing` locally (or let `.github/workflows/sync-writing.yml` run every 6 hours) to keep `data/writing.json` updated and validated via Zod (`npm run validate:writing`).
+- **Local Markdown & Substack Import**: Add Markdown files in `writing/*.md` (see `writing/README.md`) to publish locally and expose them at `/writing/feed.xml` for Substack RSS import.
+
+Optional environment variables:
+
+```
+SUBSTACK_URL=https://alihamyamer.substack.com
+WRITING_SYNC_SECRET=<optional_bearer_token_for_post_sync_endpoint>
+```
 
 ## Strava API Setup
 
