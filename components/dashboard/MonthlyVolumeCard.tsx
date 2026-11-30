@@ -25,7 +25,7 @@ function AnimatedBar({ widthPct, delay }: { widthPct: number; delay: number }) {
 
   return (
     <div
-      className="h-full bg-green-500/80 rounded-lg transition-all ease-out"
+      className="h-full bg-cream-500/80 rounded-lg transition-all ease-out"
       style={{
         width: mounted ? `${Math.max(widthPct, 2)}%` : '0%',
         transitionDuration: '1200ms',

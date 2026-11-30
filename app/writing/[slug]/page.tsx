@@ -89,7 +89,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
         <div className="mb-8">
           <Link
             href="/writing"
-            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-green-400 transition-colors font-medium"
+            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-cream-400 transition-colors font-medium"
           >
             <span aria-hidden>←</span>
             Back to Writing
@@ -109,7 +109,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-medium"
+                  className="px-2.5 py-0.5 rounded-full bg-cream-500/10 text-cream-400 border border-cream-500/20 font-medium"
                 >
                   #{tag}
                 </span>
@@ -151,7 +151,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
                 href={post.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors text-sm"
               >
                 Continue reading on Substack
                 <span aria-hidden>↗</span>
@@ -188,7 +188,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
               href={data.publication.subscribeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2 rounded-full bg-green-600 text-white hover:bg-green-500 transition-colors text-xs font-medium"
+              className="px-5 py-2 rounded-full bg-white text-slate-950 hover:bg-cream-100 transition-colors text-xs font-medium"
             >
               Subscribe
             </a>

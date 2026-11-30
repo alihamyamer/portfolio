@@ -150,7 +150,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
               onClick={() => setSelectedDate(cell.dateStr!)}
               className={`h-16 rounded-xl border text-left px-2 py-1.5 flex flex-col justify-between transition-colors ${
                 isSelected
-                  ? 'bg-green-600/80 border-green-400 text-white'
+                  ? 'bg-white border-white text-slate-950'
                   : hasActivities
                     ? 'bg-white/10 border-white/20 text-white/90 hover:bg-white/15'
                     : 'bg-white/0 border-white/10 text-white/60 hover:bg-white/5'

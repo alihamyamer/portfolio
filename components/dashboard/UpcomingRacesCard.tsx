@@ -27,7 +27,7 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
             href={race.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-xl bg-white/5 border border-white/10 p-4 transition-all duration-500 hover:border-green-300 hover:bg-green-50/50 group"
+            className="block rounded-xl bg-white/5 border border-white/10 p-4 transition-all duration-500 hover:border-cream-300 hover:bg-cream-50/50 group"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateX(0)' : 'translateX(-12px)',
@@ -36,7 +36,7 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
           >
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-white group-hover:text-green-700 transition-colors">
+                <div className="font-medium text-white group-hover:text-cream-700 transition-colors">
                   {race.name}
                 </div>
                 <div className="text-sm text-white/60 mt-1">
@@ -44,7 +44,7 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
                 </div>
               </div>
               <svg
-                className="w-4 h-4 text-gray-300 group-hover:text-green-500 transition-colors flex-shrink-0"
+                className="w-4 h-4 text-gray-300 group-hover:text-cream-500 transition-colors flex-shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

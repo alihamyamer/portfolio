@@ -17,7 +17,7 @@ export default function Home() {
         <div className="flex gap-4 justify-center flex-wrap">
           <Link
             href="/projects"
-            className="bg-green-600 text-white px-8 py-3 rounded-full hover:bg-green-500 transition-colors font-medium text-lg inline-block"
+            className="bg-white text-slate-950 px-8 py-3 rounded-full hover:bg-cream-100 transition-colors font-medium text-lg inline-block"
           >
             View Projects
           </Link>

@@ -107,7 +107,7 @@ export default function WritingExplorer({
           <span
             className={`inline-block h-2 w-2 rounded-full ${
               syncMode === 'live'
-                ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]'
+                ? 'bg-cream-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]'
                 : 'bg-amber-400'
             }`}
           />
@@ -117,7 +117,7 @@ export default function WritingExplorer({
               href={publication.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white font-medium hover:text-green-400 transition-colors"
+              className="text-white font-medium hover:text-cream-400 transition-colors"
             >
               {publication.name}
             </a>
@@ -130,7 +130,7 @@ export default function WritingExplorer({
 
         <div className="flex items-center gap-3">
           {syncFeedback ? (
-            <span className="text-green-400 font-medium">{syncFeedback}</span>
+            <span className="text-cream-400 font-medium">{syncFeedback}</span>
           ) : null}
           <button
             type="button"
@@ -166,7 +166,7 @@ export default function WritingExplorer({
                 onClick={() => setSelectedTag(null)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   selectedTag === null
-                    ? 'bg-green-600 text-white'
+                    ? 'bg-white text-slate-950'
                     : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -181,7 +181,7 @@ export default function WritingExplorer({
                   }
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     selectedTag === tag
-                      ? 'bg-green-600 text-white'
+                      ? 'bg-white text-slate-950'
                       : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -213,7 +213,7 @@ export default function WritingExplorer({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search essays..."
               aria-label="Search essays"
-              className="w-full pl-9 pr-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-green-500/40 focus:border-green-500/50"
+              className="w-full pl-9 pr-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-cream-500/40 focus:border-cream-500/50"
             />
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function WritingExplorer({
               setSelectedTag(null);
               setSearchQuery('');
             }}
-            className="text-sm text-green-400 hover:text-green-300 font-medium cursor-pointer"
+            className="text-sm text-cream-400 hover:text-cream-300 font-medium cursor-pointer"
           >
             Clear filters
           </button>
@@ -241,7 +241,7 @@ export default function WritingExplorer({
           {filteredPosts.map((post) => (
             <article
               key={post.slug}
-              className="group bg-white/5 rounded-2xl border border-white/10 hover:border-green-500/30 shadow-sm p-6 md:p-8 transition-colors"
+              className="group bg-white/5 rounded-2xl border border-white/10 hover:border-cream-500/30 shadow-sm p-6 md:p-8 transition-colors"
             >
               <div className="flex flex-col md:flex-row gap-6 justify-between">
                 <div className="flex-1 min-w-0">
@@ -254,14 +254,14 @@ export default function WritingExplorer({
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-medium"
+                        className="px-2.5 py-0.5 rounded-full bg-cream-500/10 text-cream-400 border border-cream-500/20 font-medium"
                       >
                         #{tag}
                       </span>
                     ))}
                   </div>
 
-                  <h2 className="text-2xl font-bold text-white group-hover:text-green-400 transition-colors mb-1.5">
+                  <h2 className="text-2xl font-bold text-white group-hover:text-cream-400 transition-colors mb-1.5">
                     <Link href={`/writing/${post.slug}`}>{post.title}</Link>
                   </h2>
 
@@ -278,7 +278,7 @@ export default function WritingExplorer({
                   <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
                     <Link
                       href={`/writing/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-green-400 hover:text-green-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-cream-400 hover:text-cream-300 transition-colors"
                     >
                       Read essay
                       <span aria-hidden>→</span>
@@ -333,7 +333,7 @@ export default function WritingExplorer({
             href={publication.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors text-sm"
+            className="px-6 py-2.5 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors text-sm"
           >
             Subscribe on Substack
           </a>

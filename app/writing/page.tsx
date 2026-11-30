@@ -42,7 +42,7 @@ export default async function WritingPage() {
             href={data.publication.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors text-sm whitespace-nowrap"
+            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors text-sm whitespace-nowrap"
           >
             Subscribe ↗
           </a>

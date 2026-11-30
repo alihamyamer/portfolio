@@ -33,7 +33,7 @@ export default function TotalVolumeCard({
 
   const sports = [
     { label: 'CYCLING', seconds: bySport.cycling, color: 'text-amber-600' },
-    { label: 'RUNNING', seconds: bySport.running, color: 'text-green-600' },
+    { label: 'RUNNING', seconds: bySport.running, color: 'text-cream-600' },
     { label: 'SWIMMING', seconds: bySport.swimming, color: 'text-blue-600' },
   ];
 
@@ -44,7 +44,7 @@ export default function TotalVolumeCard({
           Total Training Volume ({year})
         </h3>
         <svg
-          className="w-8 h-8 text-green-500/60"
+          className="w-8 h-8 text-cream-500/60"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

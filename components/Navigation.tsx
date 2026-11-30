@@ -23,7 +23,7 @@ export default function Navigation() {
           {/* Brand */}
           <Link
             href="/"
-            className="px-4 py-1.5 rounded-full border border-green-500/30 text-green-400 font-medium hover:border-green-400 hover:bg-green-500/10 transition-colors whitespace-nowrap"
+            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-cream-400 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
           >
             ali-amer
           </Link>
@@ -40,7 +40,7 @@ export default function Navigation() {
                   href={href}
                   className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-green-500/20 text-green-400'
+                      ? 'bg-cream-500/20 text-cream-400'
                       : 'text-white/60 hover:text-slate-200 hover:bg-white/10/50'
                   }`}
                 >
@@ -66,7 +66,7 @@ export default function Navigation() {
             </button>
             <Link
               href="/contact"
-              className="px-5 py-1.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-[0_0_15px_rgba(22,163,74,0.3)] hover:shadow-[0_0_20px_rgba(22,163,74,0.5)]"
+              className="px-5 py-1.5 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]"
             >
               Start a Project
               <span aria-hidden>→</span>

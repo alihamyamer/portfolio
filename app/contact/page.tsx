@@ -46,8 +46,8 @@ export default function ContactPage() {
         </p>
 
         {submitted ? (
-          <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
-            <div className="text-green-600 font-semibold text-lg mb-2">Message sent!</div>
+          <div className="bg-cream-50 border border-cream-200 rounded-2xl p-8 text-center">
+            <div className="text-cream-600 font-semibold text-lg mb-2">Message sent!</div>
             <p className="text-white/80 text-sm">
               Thanks for reaching out. I&apos;ll get back to you as soon as I can.
             </p>
@@ -70,7 +70,7 @@ export default function ContactPage() {
                 id="name"
                 name="name"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cream-500/50 focus:border-cream-500"
                 placeholder="Your name"
               />
             </div>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                 id="email"
                 name="email"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cream-500/50 focus:border-cream-500"
                 placeholder="you@example.com"
               />
             </div>
@@ -96,7 +96,7 @@ export default function ContactPage() {
                 name="message"
                 required
                 rows={5}
-                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:border-green-500 resize-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cream-500/50 focus:border-cream-500 resize-none"
                 placeholder="Tell me about your project or idea..."
               />
             </div>
@@ -110,7 +110,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={sending}
-              className="w-full px-6 py-3 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-6 py-3 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {sending ? 'Sending...' : 'Send Message'}
             </button>
@@ -120,10 +120,10 @@ export default function ContactPage() {
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <a
             href="mailto:alihamyamer@gmail.com"
-            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
+            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-cream-300 hover:bg-cream-50/50 transition-colors group"
           >
             <div className="text-sm text-white/60 mb-1">Email</div>
-            <div className="text-white/90 font-medium group-hover:text-green-700 transition-colors truncate">
+            <div className="text-white/90 font-medium group-hover:text-cream-700 transition-colors truncate">
               alihamyamer@gmail.com
             </div>
           </a>
@@ -131,10 +131,10 @@ export default function ContactPage() {
             href="https://github.com/alihamyamer"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
+            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-cream-300 hover:bg-cream-50/50 transition-colors group"
           >
             <div className="text-sm text-white/60 mb-1">GitHub</div>
-            <div className="text-green-600 font-medium group-hover:text-green-500 transition-colors truncate">
+            <div className="text-cream-600 font-medium group-hover:text-cream-500 transition-colors truncate">
               github.com/alihamyamer
             </div>
           </a>
@@ -142,10 +142,10 @@ export default function ContactPage() {
             href="https://alihamyamer.substack.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
+            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-cream-300 hover:bg-cream-50/50 transition-colors group"
           >
             <div className="text-sm text-white/60 mb-1">Substack</div>
-            <div className="text-green-600 font-medium group-hover:text-green-500 transition-colors truncate">
+            <div className="text-cream-600 font-medium group-hover:text-cream-500 transition-colors truncate">
               alihamyamer.substack.com
             </div>
           </a>

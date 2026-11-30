@@ -16,7 +16,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-500 transition-colors font-medium text-sm"
+            className="bg-white text-slate-950 px-4 py-2 rounded-full hover:bg-cream-100 transition-colors font-medium text-sm"
           >
             Live Demo
           </Link>

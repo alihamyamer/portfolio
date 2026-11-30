@@ -25,8 +25,8 @@ export default function LiveIndicator({ source, lastUpdated }: LiveIndicatorProp
 
   return (
     <div className="flex items-center gap-2 text-white/70 text-sm">
-      <span className="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-      <span className="font-medium text-green-700">LIVE FROM {source.toUpperCase()}</span>
+      <span className="inline-block w-2 h-2 rounded-full bg-cream-500 animate-pulse" />
+      <span className="font-medium text-cream-700">LIVE FROM {source.toUpperCase()}</span>
       <span className="text-white/50">UPDATED {time}</span>
     </div>
   );

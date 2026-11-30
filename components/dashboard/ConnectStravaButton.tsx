@@ -8,14 +8,14 @@ export default function ConnectStravaButton({ connected }: ConnectStravaButtonPr
   return (
     <div className="flex items-center gap-2">
       {connected ? (
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 font-medium border border-green-200">
-          <span className="inline-block w-2 h-2 rounded-full bg-green-500" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-50 text-cream-700 font-medium border border-cream-200">
+          <span className="inline-block w-2 h-2 rounded-full bg-cream-500" />
           Connected
         </div>
       ) : (
         <a
           href="/api/auth/strava"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors"
         >
           Connect Strava
           <span aria-hidden>→</span>
