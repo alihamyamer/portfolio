@@ -9,7 +9,7 @@ export interface Race {
 export const races: Race[] = [
   {
     id: '1',
-    name: 'Toronot Marathon',
+    name: 'Toronto Marathon',
     date: 'May 2, 2027',
     location: 'Toronto',
     url: 'https://www.torontomarathon.com/',
