@@ -7,16 +7,16 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="bg-white/5 rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow duration-300 border border-white/10">
-      <h3 className="text-2xl font-bold text-white mb-3">{project.title}</h3>
-      <p className="text-white/70 mb-4">{project.description}</p>
+    <div className="bg-cream-surface rounded-2xl shadow-sm p-6 hover:bg-cream-surface-hover hover:border-cream-200/40 transition-all duration-300 border border-cream-200/25">
+      <h3 className="text-2xl font-bold text-cream-100 mb-3">{project.title}</h3>
+      <p className="text-cream-200 mb-4">{project.description}</p>
       <div className="flex gap-3 flex-wrap">
         {project.liveLink && (
           <Link
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-500 transition-colors font-medium text-sm"
+            className="bg-white text-slate-950 px-4 py-2 rounded-full hover:bg-neutral-200 transition-colors font-medium text-sm shadow-sm"
           >
             Live Demo
           </Link>
@@ -26,7 +26,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             href={project.githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/5 border border-white/20 text-white/80 px-4 py-2 rounded-full hover:bg-white/5 transition-colors font-medium text-sm"
+            className="bg-neutral-100 border border-white text-slate-900 px-4 py-2 rounded-full hover:bg-white transition-colors font-medium text-sm"
           >
             GitHub
           </Link>

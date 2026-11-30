@@ -8,6 +8,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        cream: {
+          DEFAULT: '#EAD4AD',
+          '50': '#FFFDF7',
+          '100': '#F6E7C8',
+          '200': '#EAD4AD',
+          '300': '#DBC092',
+          '400': '#BEA276',
+          '500': '#967E58',
+          surface: 'rgba(33, 28, 21, 0.78)',
+          'surface-hover': 'rgba(46, 39, 29, 0.85)',
+          nav: 'rgba(24, 21, 16, 0.82)',
+        },
         'light-orange': {
           DEFAULT: '#FFB380',
           '50': '#FFF5ED',
@@ -19,11 +31,11 @@ module.exports = {
         },
         dashboard: {
           bg: '#020617',
-          accent: '#22c55e',
-          card: 'rgba(15, 23, 42, 0.5)',
-          'text': '#f8fafc',
-          muted: '#94a3b8',
-          live: '#22c55e',
+          accent: '#DBC092',
+          card: 'rgba(33, 28, 21, 0.78)',
+          'text': '#F6E7C8',
+          muted: '#BEA276',
+          live: '#DBC092',
         },
       },
     },

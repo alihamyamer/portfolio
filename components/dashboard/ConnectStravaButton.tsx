@@ -8,14 +8,14 @@ export default function ConnectStravaButton({ connected }: ConnectStravaButtonPr
   return (
     <div className="flex items-center gap-2">
       {connected ? (
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 font-medium border border-green-200">
-          <span className="inline-block w-2 h-2 rounded-full bg-green-500" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-200/15 text-cream-100 font-medium border border-cream-300/35">
+          <span className="inline-block w-2 h-2 rounded-full bg-cream-300" />
           Connected
         </div>
       ) : (
         <a
           href="/api/auth/strava"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 font-medium hover:bg-neutral-200 transition-colors"
         >
           Connect Strava
           <span aria-hidden>→</span>
@@ -24,7 +24,7 @@ export default function ConnectStravaButton({ connected }: ConnectStravaButtonPr
       <button
         type="button"
         disabled
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/50 font-medium cursor-not-allowed text-sm"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 text-slate-900/70 font-medium cursor-not-allowed text-sm"
         title="Garmin Connect API requires developer approval"
       >
         Connect Garmin (Coming soon)

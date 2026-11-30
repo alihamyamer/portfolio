@@ -32,19 +32,19 @@ export default function TotalVolumeCard({
   }, []);
 
   const sports = [
-    { label: 'CYCLING', seconds: bySport.cycling, color: 'text-amber-600' },
-    { label: 'RUNNING', seconds: bySport.running, color: 'text-green-600' },
-    { label: 'SWIMMING', seconds: bySport.swimming, color: 'text-blue-600' },
+    { label: 'CYCLING', seconds: bySport.cycling, color: 'text-cream-200' },
+    { label: 'RUNNING', seconds: bySport.running, color: 'text-cream-300' },
+    { label: 'SWIMMING', seconds: bySport.swimming, color: 'text-cream-400' },
   ];
 
   return (
-    <div className={`rounded-2xl bg-white/5 border border-white/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+    <div className={`rounded-2xl bg-cream-surface border border-cream-200/25 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
       <div className="flex items-start justify-between mb-6">
-        <h3 className="text-lg font-medium text-white/60">
+        <h3 className="text-lg font-medium text-cream-200">
           Total Training Volume ({year})
         </h3>
         <svg
-          className="w-8 h-8 text-green-500/60"
+          className="w-8 h-8 text-cream-300"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -58,19 +58,19 @@ export default function TotalVolumeCard({
         </svg>
       </div>
       <div className="mb-6">
-        <span className="text-5xl font-bold text-white tabular-nums">
+        <span className="text-5xl font-bold text-cream-100 tabular-nums">
           {animatedHours.toFixed(1)}
         </span>
-        <span className="text-xl text-white/50 ml-2">hours</span>
+        <span className="text-xl text-cream-400 ml-2">hours</span>
       </div>
       <div className="space-y-3">
         {sports.map(({ label, seconds, color }) => (
           <div
             key={label}
-            className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
+            className="flex items-center justify-between py-2 border-b border-cream-200/15 last:border-0"
           >
             <span className={`text-sm font-medium ${color}`}>{label}</span>
-            <span className="text-white/80 font-medium tabular-nums">
+            <span className="text-cream-100 font-medium tabular-nums">
               <AnimatedDuration seconds={seconds} />
             </span>
           </div>

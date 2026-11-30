@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 248, 250, 252;
+  --foreground-rgb: 246, 231, 200;
   --background-start-rgb: 2, 6, 23;
   --background-end-rgb: 2, 6, 23;
 }
@@ -24,14 +24,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dashboard theme - dark slate with green accents */
+/* Dashboard theme - dark slate with cream accents */
 .dashboard-theme {
   --dashboard-bg: #020617;
-  --dashboard-accent: #22c55e;
-  --dashboard-card: rgba(15, 23, 42, 0.5);
-  --dashboard-text: #f8fafc;
-  --dashboard-text-muted: #94a3b8;
-  --dashboard-live: #22c55e;
+  --dashboard-accent: #DBC092;
+  --dashboard-card: rgba(33, 28, 21, 0.78);
+  --dashboard-text: #F6E7C8;
+  --dashboard-text-muted: #BEA276;
+  --dashboard-live: #DBC092;
 }
 
 .dashboard-theme {

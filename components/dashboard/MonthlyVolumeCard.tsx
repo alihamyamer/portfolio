@@ -25,7 +25,7 @@ function AnimatedBar({ widthPct, delay }: { widthPct: number; delay: number }) {
 
   return (
     <div
-      className="h-full bg-green-500/80 rounded-lg transition-all ease-out"
+      className="h-full bg-cream-300/85 rounded-lg transition-all ease-out"
       style={{
         width: mounted ? `${Math.max(widthPct, 2)}%` : '0%',
         transitionDuration: '1200ms',
@@ -53,16 +53,16 @@ export default function MonthlyVolumeCard({ monthly, year }: MonthlyVolumeCardPr
   }, []);
 
   return (
-    <div className={`rounded-2xl bg-white/5 border border-white/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+    <div className={`rounded-2xl bg-cream-surface border border-cream-200/25 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="text-lg font-medium text-white/60">
+          <h3 className="text-lg font-medium text-cream-200">
             Monthly Training Volume
           </h3>
-          <p className="text-sm text-white/50 mt-0.5">Breakdown by sport</p>
+          <p className="text-sm text-cream-400 mt-0.5">Breakdown by sport</p>
         </div>
         <svg
-          className="w-6 h-6 text-white/50"
+          className="w-6 h-6 text-cream-400"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -76,7 +76,7 @@ export default function MonthlyVolumeCard({ monthly, year }: MonthlyVolumeCardPr
         </svg>
       </div>
       {monthly.length === 0 ? (
-        <div className="h-40 flex items-center justify-center text-white/50 text-sm">
+        <div className="h-40 flex items-center justify-center text-cream-400 text-sm">
           No data for {year}
         </div>
       ) : (
@@ -86,13 +86,13 @@ export default function MonthlyVolumeCard({ monthly, year }: MonthlyVolumeCardPr
             const widthPct = (totalSeconds / maxSeconds) * 100;
             return (
               <div key={month} className="flex items-center gap-3">
-                <span className="text-sm text-white/60 w-12">
+                <span className="text-sm text-cream-300 w-12">
                   {formatMonth(month)}
                 </span>
-                <div className="flex-1 h-6 bg-white/10 rounded-lg overflow-hidden">
+                <div className="flex-1 h-6 bg-cream-200/15 rounded-lg overflow-hidden">
                   <AnimatedBar widthPct={widthPct} delay={300 + i * 100} />
                 </div>
-                <span className="text-sm text-white/80 w-16 text-right tabular-nums">
+                <span className="text-sm text-cream-100 w-16 text-right tabular-nums">
                   <AnimatedHours hours={hours} />
                 </span>
               </div>

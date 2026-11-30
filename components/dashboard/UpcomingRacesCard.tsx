@@ -16,8 +16,8 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
   }, []);
 
   return (
-    <div className={`rounded-2xl bg-white/5 border border-white/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-      <h3 className="text-lg font-medium text-white/60 mb-4">
+    <div className={`rounded-2xl bg-cream-surface border border-cream-200/25 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+      <h3 className="text-lg font-medium text-cream-200 mb-4">
         Upcoming Goal Races
       </h3>
       <div className="space-y-3">
@@ -27,7 +27,7 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
             href={race.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded-xl bg-white/5 border border-white/10 p-4 transition-all duration-500 hover:border-green-300 hover:bg-green-50/50 group"
+            className="block rounded-xl bg-[#14110D]/70 border border-cream-200/20 p-4 transition-all duration-500 hover:border-cream-200/45 hover:bg-cream-surface-hover group"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateX(0)' : 'translateX(-12px)',
@@ -36,15 +36,15 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
           >
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-white group-hover:text-green-700 transition-colors">
+                <div className="font-medium text-cream-100 group-hover:text-cream-50 transition-colors">
                   {race.name}
                 </div>
-                <div className="text-sm text-white/60 mt-1">
+                <div className="text-sm text-cream-400 mt-1">
                   {race.date} &bull; {race.location}
                 </div>
               </div>
               <svg
-                className="w-4 h-4 text-gray-300 group-hover:text-green-500 transition-colors flex-shrink-0"
+                className="w-4 h-4 text-cream-400 group-hover:text-cream-100 transition-colors flex-shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
