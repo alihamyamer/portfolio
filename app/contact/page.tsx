@@ -117,13 +117,13 @@ export default function ContactPage() {
           </form>
         )}
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <a
             href="mailto:alihamyamer@gmail.com"
             className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
           >
             <div className="text-sm text-white/60 mb-1">Email</div>
-            <div className="text-white/90 font-medium group-hover:text-green-700 transition-colors">
+            <div className="text-white/90 font-medium group-hover:text-green-700 transition-colors truncate">
               alihamyamer@gmail.com
             </div>
           </a>
@@ -134,8 +134,19 @@ export default function ContactPage() {
             className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
           >
             <div className="text-sm text-white/60 mb-1">GitHub</div>
-            <div className="text-green-600 font-medium group-hover:text-green-500 transition-colors">
+            <div className="text-green-600 font-medium group-hover:text-green-500 transition-colors truncate">
               github.com/alihamyamer
+            </div>
+          </a>
+          <a
+            href="https://alihamyamer.substack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white/5 rounded-2xl border border-white/10 shadow-sm p-5 hover:border-green-300 hover:bg-green-50/50 transition-colors group"
+          >
+            <div className="text-sm text-white/60 mb-1">Substack</div>
+            <div className="text-green-600 font-medium group-hover:text-green-500 transition-colors truncate">
+              alihamyamer.substack.com
             </div>
           </a>
         </div>

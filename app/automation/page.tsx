@@ -3,6 +3,12 @@ import PageTransition from '@/components/PageTransition';
 export default function AutomationPage() {
   const automations = [
     {
+      title: 'Substack-to-Portfolio Writing Sync',
+      description: 'Keeps the Writing section synced with my Substack publication via ISR feed revalidation, on-demand refresh, and a scheduled GitHub Actions pipeline that validates essays against a Zod schema.',
+      status: 'Active',
+      tech: ['Substack RSS', 'Next.js ISR', 'GitHub Actions', 'Zod'],
+    },
+    {
       title: 'Resume-to-Portfolio Sync',
       description: 'Automatically parses updates from my master resume in GitHub Actions using structured LLM extraction, validates the output against a Zod schema and Next.js build, and opens a reviewable Pull Request with a Vercel preview deployment.',
       status: 'Active',

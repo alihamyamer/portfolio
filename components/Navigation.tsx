@@ -7,6 +7,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
+  { href: '/writing', label: 'Writing' },
   { href: '/automation', label: 'Automation' },
   { href: '/dashboard', label: 'Training' },
   { href: '/races', label: 'Races' },
@@ -17,19 +18,19 @@ export default function Navigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl rounded-full bg-slate-900/70 backdrop-blur-md border border-slate-800 shadow-2xl">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl rounded-full bg-slate-900/70 backdrop-blur-md border border-slate-800 shadow-2xl">
       <div className="px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
           {/* Brand */}
           <Link
             href="/"
-            className="px-4 py-1.5 rounded-full border border-green-500/30 text-green-400 font-medium hover:border-green-400 hover:bg-green-500/10 transition-colors"
+            className="px-4 py-1.5 rounded-full border border-green-500/30 text-green-400 font-medium hover:border-green-400 hover:bg-green-500/10 transition-colors whitespace-nowrap"
           >
             ali-amer
           </Link>
 
           {/* Nav links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
             {navLinks.map(({ href, label }) => {
               const isActive =
                 pathname === href ||
@@ -38,7 +39,7 @@ export default function Navigation() {
                 <Link
                   key={href}
                   href={href}
-                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-green-500/20 text-green-400'
                       : 'text-white/60 hover:text-slate-200 hover:bg-white/10/50'
@@ -66,7 +67,7 @@ export default function Navigation() {
             </button>
             <Link
               href="/contact"
-              className="px-5 py-1.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors flex items-center gap-2 text-sm shadow-[0_0_15px_rgba(22,163,74,0.3)] hover:shadow-[0_0_20px_rgba(22,163,74,0.5)]"
+              className="px-5 py-1.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-500 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-[0_0_15px_rgba(22,163,74,0.3)] hover:shadow-[0_0_20px_rgba(22,163,74,0.5)]"
             >
               Start a Project
               <span aria-hidden>→</span>
