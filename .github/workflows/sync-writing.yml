@@ -1,0 +1,98 @@
+name: Sync Writing from Substack
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'writing/**'
+      - '!writing/README.md'
+      - '!writing/_*'
+      - '.github/workflows/sync-writing.yml'
+      - 'scripts/sync-writing.ts'
+  workflow_dispatch:
+    inputs:
+      substack_url:
+        description: 'Optional Substack publication URL override (defaults to https://alihamyamer.substack.com)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-writing-data
+  cancel-in-progress: true
+
+jobs:
+  sync-writing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync writing data from Substack and local Markdown
+        env:
+          SUBSTACK_URL: ${{ vars.SUBSTACK_URL }}
+          INPUT_SUBSTACK_URL: ${{ inputs.substack_url }}
+        run: |
+          if [ -n "${INPUT_SUBSTACK_URL:-}" ]; then
+            npm run sync:writing -- --url "$INPUT_SUBSTACK_URL"
+          else
+            npm run sync:writing
+          fi
+
+      - name: Check for updates in data/writing.json
+        id: diff
+        run: |
+          if git diff --quiet -- data/writing.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate schema and verify Next.js production build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run validate:writing
+          npm run build
+
+      - name: Prepare Pull Request body
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "## Automated Substack Writing Sync"
+            echo ""
+            if [ -f .writing-sync-summary.md ]; then
+              cat .writing-sync-summary.md
+              rm -f .writing-sync-summary.md
+            else
+              echo "Updated \`data/writing.json\` from Substack."
+            fi
+            echo ""
+            echo "---"
+            echo "Review the JSON diff and Vercel Preview Deployment \`/writing\` page before merging."
+          } > /tmp/sync-writing-pr-body.md
+
+      - name: Create or update Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sync-writing-data
+          delete-branch: true
+          add-paths: data/writing.json
+          commit-message: 'chore(writing): sync essays from Substack'
+          title: 'chore(writing): sync essays from Substack'
+          body-path: /tmp/sync-writing-pr-body.md
