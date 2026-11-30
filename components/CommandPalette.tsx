@@ -13,7 +13,6 @@ const links = [
   { href: '/about', label: 'About', icon: '👤' },
   { href: '/projects', label: 'Projects', icon: '💻' },
   { href: '/writing', label: 'Writing', icon: '✍️' },
-  { href: '/automation', label: 'Automation', icon: '⚡' },
   { href: '/dashboard', label: 'Training Dashboard', icon: '🏃' },
   { href: '/races', label: 'Races', icon: '🏅' },
   { href: '/contact', label: 'Get in Touch', icon: '✉️' },
