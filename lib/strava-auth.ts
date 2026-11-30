@@ -1,39 +1,81 @@
 const STRAVA_TOKEN_URL = 'https://www.strava.com/oauth/token';
 
-let cachedToken: { accessToken: string; expiresAt: number } | null = null;
+let cachedAuth: {
+  accessToken: string;
+  expiresAt: number;
+  refreshToken: string;
+  sourceEnvToken: string;
+} | null = null;
+
+let inflightRefresh: Promise<string | null> | null = null;
 
 export async function getValidStravaToken(): Promise<string | null> {
-  const refreshToken = process.env.STRAVA_REFRESH_TOKEN;
-  const clientId = process.env.STRAVA_CLIENT_ID;
-  const clientSecret = process.env.STRAVA_CLIENT_SECRET;
+  const envRefreshToken = process.env.STRAVA_REFRESH_TOKEN?.trim();
+  const clientId = process.env.STRAVA_CLIENT_ID?.trim();
+  const clientSecret = process.env.STRAVA_CLIENT_SECRET?.trim();
 
-  if (!refreshToken || !clientId || !clientSecret) return null;
+  if (!envRefreshToken || !clientId || !clientSecret) return null;
 
   const now = Math.floor(Date.now() / 1000);
 
-  if (cachedToken && cachedToken.expiresAt > now + 300) {
-    return cachedToken.accessToken;
+  if (
+    cachedAuth &&
+    cachedAuth.sourceEnvToken === envRefreshToken &&
+    cachedAuth.expiresAt > now + 300
+  ) {
+    return cachedAuth.accessToken;
   }
 
-  const tokenResponse = await fetch(STRAVA_TOKEN_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      client_id: clientId,
-      client_secret: clientSecret,
-      refresh_token: refreshToken,
-      grant_type: 'refresh_token',
-    }),
-  });
+  if (inflightRefresh) {
+    return inflightRefresh;
+  }
 
-  if (!tokenResponse.ok) return null;
+  const refreshTokenToUse =
+    cachedAuth && cachedAuth.sourceEnvToken === envRefreshToken
+      ? cachedAuth.refreshToken
+      : envRefreshToken;
 
-  const data = await tokenResponse.json();
-  const { access_token, expires_at } = data;
+  inflightRefresh = (async () => {
+    try {
+      const tokenResponse = await fetch(STRAVA_TOKEN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          client_id: clientId,
+          client_secret: clientSecret,
+          refresh_token: refreshTokenToUse,
+          grant_type: 'refresh_token',
+        }),
+      });
 
-  if (!access_token) return null;
+      if (!tokenResponse.ok) {
+        const errBody = await tokenResponse.text().catch(() => '');
+        console.error(
+          `Strava token refresh failed (${tokenResponse.status}): ${errBody.slice(0, 200)}`
+        );
+        return null;
+      }
 
-  cachedToken = { accessToken: access_token, expiresAt: expires_at };
+      const data = await tokenResponse.json();
+      const { access_token, expires_at, refresh_token: nextRefreshToken } = data;
 
-  return access_token;
+      if (!access_token) return null;
+
+      cachedAuth = {
+        accessToken: access_token,
+        expiresAt: expires_at,
+        refreshToken: nextRefreshToken || refreshTokenToUse,
+        sourceEnvToken: envRefreshToken,
+      };
+
+      return access_token;
+    } catch (err) {
+      console.error('Strava token refresh request error:', err);
+      return null;
+    } finally {
+      inflightRefresh = null;
+    }
+  })();
+
+  return inflightRefresh;
 }

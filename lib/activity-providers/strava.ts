@@ -28,11 +28,13 @@ function getDateRange(period: Period, year?: number): { after: number; before: n
     }
     case 'ytd': {
       const after = new Date(currentYear, 0, 1);
-      const before = new Date(now);
-      if (before.getFullYear() > currentYear) {
-        before.setFullYear(currentYear);
-        before.setMonth(11, 31);
+      if (currentYear > now.getFullYear()) {
+        return { after: 0, before: 0 };
       }
+      const before =
+        currentYear < now.getFullYear()
+          ? new Date(currentYear, 11, 31, 23, 59, 59)
+          : new Date(now);
       return {
         after: Math.floor(after.getTime() / 1000),
         before: Math.floor(before.getTime() / 1000),
@@ -59,14 +61,15 @@ export async function getStravaActivities(
   let page = 1;
   const perPage = 200;
 
-  while (true) {
+  while (before > after) {
     const url = `${STRAVA_API_BASE}/athlete/activities?after=${after}&before=${before}&page=${page}&per_page=${perPage}`;
     const res = await fetch(url, {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 
     if (!res.ok) {
-      throw new Error(`Strava API error: ${res.status}`);
+      const errBody = await res.text().catch(() => '');
+      throw new Error(`Strava API error ${res.status}: ${errBody.slice(0, 200)}`);
     }
 
     const data = await res.json();

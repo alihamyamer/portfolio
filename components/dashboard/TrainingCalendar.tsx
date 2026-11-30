@@ -178,11 +178,14 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
           <div>
             <h4 className="text-sm font-semibold text-stone-900/80 mb-2">
               Activities on{' '}
-              {new Date(selectedDate).toLocaleDateString(undefined, {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
-              })}
+              {(() => {
+                const [y, m, d] = selectedDate.split('-').map(Number);
+                return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                });
+              })()}
             </h4>
             <ul className="space-y-1.5 text-sm text-stone-900/80">
               {selectedActivities.map((activity) => (

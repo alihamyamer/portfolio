@@ -24,6 +24,7 @@ export async function GET(request: NextRequest) {
       const data = await getStravaActivities(accessToken, period, year);
       return NextResponse.json(data);
     } catch (err) {
+      console.error('Failed to fetch Strava activities:', err);
       return NextResponse.json(
         { error: 'Failed to fetch Strava activities', connected: false },
         { status: 500 }
