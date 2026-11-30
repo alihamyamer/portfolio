@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 248, 250, 252;
-  --background-start-rgb: 2, 6, 23;
-  --background-end-rgb: 2, 6, 23;
+  --foreground-rgb: 41, 37, 36;
+  --background-start-rgb: 248, 239, 217;
+  --background-end-rgb: 248, 239, 217;
 }
 
 html {
@@ -24,28 +24,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dashboard theme - dark slate with cream accents */
+/* Dashboard theme - cream with warm accents */
 .dashboard-theme {
-  --dashboard-bg: #020617;
-  --dashboard-accent: #E9D5A8;
-  --dashboard-card: rgba(15, 23, 42, 0.5);
-  --dashboard-text: #f8fafc;
-  --dashboard-text-muted: #94a3b8;
-  --dashboard-live: #E9D5A8;
+  --dashboard-bg: #F8EFD9;
+  --dashboard-accent: #6B5A35;
+  --dashboard-card: rgba(255, 255, 255, 0.5);
+  --dashboard-text: #1c1917;
+  --dashboard-text-muted: #78716c;
+  --dashboard-live: #A88B52;
 }
 
 .dashboard-theme {
   background-color: var(--dashboard-bg);
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
   color: var(--dashboard-text);
 }
 
 /* Essay reader typography */
 .writing-prose {
-  color: rgba(248, 250, 252, 0.86);
+  color: rgba(28, 25, 23, 0.86);
   font-size: 1.0625rem;
   line-height: 1.85;
 }
@@ -61,7 +61,7 @@ body {
 .writing-prose h2,
 .writing-prose h3,
 .writing-prose h4 {
-  color: #ffffff;
+  color: #1c1917;
   font-weight: 700;
   line-height: 1.35;
   margin-top: 2.25rem;
@@ -77,20 +77,20 @@ body {
 }
 
 .writing-prose a {
-  color: #E9D5A8;
+  color: #6B5A35;
   text-decoration: underline;
-  text-decoration-color: rgba(233, 213, 168, 0.4);
+  text-decoration-color: rgba(107, 90, 53, 0.4);
   text-underline-offset: 4px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .writing-prose a:hover {
-  color: #F8EFD9;
-  text-decoration-color: #F8EFD9;
+  color: #3B311C;
+  text-decoration-color: #3B311C;
 }
 
 .writing-prose strong {
-  color: #ffffff;
+  color: #1c1917;
   font-weight: 600;
 }
 
@@ -117,16 +117,16 @@ body {
 }
 
 .writing-prose blockquote {
-  border-left: 2px solid rgba(233, 213, 168, 0.6);
+  border-left: 2px solid rgba(168, 139, 82, 0.6);
   padding-left: 1.25rem;
   margin: 1.75rem 0;
-  color: rgba(248, 250, 252, 0.75);
+  color: rgba(28, 25, 23, 0.75);
   font-style: italic;
 }
 
 .writing-prose hr {
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(28, 25, 23, 0.1);
   margin: 2rem 0;
 }
 
@@ -142,27 +142,27 @@ body {
   width: auto;
   max-width: 100%;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(28, 25, 23, 0.1);
 }
 
 .writing-prose figcaption {
   margin-top: 0.625rem;
   text-align: center;
   font-size: 0.8125rem;
-  color: rgba(248, 250, 252, 0.5);
+  color: rgba(28, 25, 23, 0.5);
 }
 
 .writing-prose code {
-  background: rgba(255, 255, 255, 0.08);
-  color: #F8EFD9;
+  background: rgba(28, 25, 23, 0.06);
+  color: #3B311C;
   padding: 0.125rem 0.375rem;
   border-radius: 0.375rem;
   font-size: 0.9em;
 }
 
 .writing-prose pre {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(28, 25, 23, 0.1);
   border-radius: 0.875rem;
   padding: 1rem 1.25rem;
   overflow-x: auto;
@@ -171,7 +171,7 @@ body {
 
 .writing-prose pre code {
   background: transparent;
-  color: #e2e8f0;
+  color: #292524;
   padding: 0;
   font-size: 0.875rem;
 }

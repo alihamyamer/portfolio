@@ -33,18 +33,18 @@ export default function TotalVolumeCard({
 
   const sports = [
     { label: 'CYCLING', seconds: bySport.cycling, color: 'text-amber-600' },
-    { label: 'RUNNING', seconds: bySport.running, color: 'text-cream-600' },
+    { label: 'RUNNING', seconds: bySport.running, color: 'text-cream-900' },
     { label: 'SWIMMING', seconds: bySport.swimming, color: 'text-blue-600' },
   ];
 
   return (
-    <div className={`rounded-2xl bg-white/5 border border-white/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+    <div className={`rounded-2xl bg-white/50 border border-stone-900/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
       <div className="flex items-start justify-between mb-6">
-        <h3 className="text-lg font-medium text-white/60">
+        <h3 className="text-lg font-medium text-stone-900/60">
           Total Training Volume ({year})
         </h3>
         <svg
-          className="w-8 h-8 text-cream-500/60"
+          className="w-8 h-8 text-cream-900/60"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -58,19 +58,19 @@ export default function TotalVolumeCard({
         </svg>
       </div>
       <div className="mb-6">
-        <span className="text-5xl font-bold text-white tabular-nums">
+        <span className="text-5xl font-bold text-stone-900 tabular-nums">
           {animatedHours.toFixed(1)}
         </span>
-        <span className="text-xl text-white/50 ml-2">hours</span>
+        <span className="text-xl text-stone-900/50 ml-2">hours</span>
       </div>
       <div className="space-y-3">
         {sports.map(({ label, seconds, color }) => (
           <div
             key={label}
-            className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
+            className="flex items-center justify-between py-2 border-b border-stone-900/10 last:border-0"
           >
             <span className={`text-sm font-medium ${color}`}>{label}</span>
-            <span className="text-white/80 font-medium tabular-nums">
+            <span className="text-stone-900/80 font-medium tabular-nums">
               <AnimatedDuration seconds={seconds} />
             </span>
           </div>

@@ -32,8 +32,8 @@ export default function TimePeriodFilters({
           onClick={() => onPeriodChange(value)}
           className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
             period === value
-              ? 'bg-white text-slate-950'
-              : 'bg-white/5 text-white/70 border border-white/10 hover:bg-white/5 hover:text-white'
+              ? 'bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm'
+              : 'bg-white/50 text-stone-900/70 border border-stone-900/10 hover:bg-white/50 hover:text-stone-900'
           }`}
         >
           {label}
@@ -42,7 +42,7 @@ export default function TimePeriodFilters({
       <select
         value={year}
         onChange={(e) => onYearChange(parseInt(e.target.value, 10))}
-        className="px-4 py-2 rounded-full bg-white/5 text-white/70 border border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cream-500/50"
+        className="px-4 py-2 rounded-full bg-white/50 text-stone-900/70 border border-stone-900/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cream-500/50"
       >
         {years.map((y) => (
           <option key={y} value={y}>

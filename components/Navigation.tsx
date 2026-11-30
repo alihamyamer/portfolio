@@ -17,13 +17,13 @@ export default function Navigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl rounded-full bg-slate-900/70 backdrop-blur-md border border-slate-800 shadow-2xl">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl rounded-full bg-cream-50/80 backdrop-blur-md border border-stone-900/10 shadow-lg shadow-stone-900/5">
       <div className="px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
           {/* Brand */}
           <Link
             href="/"
-            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-cream-400 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
+            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-cream-900 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
           >
             ali-amer
           </Link>
@@ -40,8 +40,8 @@ export default function Navigation() {
                   href={href}
                   className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-cream-500/20 text-cream-400'
-                      : 'text-white/60 hover:text-slate-200 hover:bg-white/10/50'
+                      ? 'bg-cream-500/20 text-cream-900'
+                      : 'text-stone-900/60 hover:text-stone-800 hover:bg-white/60'
                   }`}
                 >
                   {label}
@@ -54,7 +54,7 @@ export default function Navigation() {
           <div className="flex items-center gap-3">
             <button 
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10/50 border border-slate-700/50 text-white/60 text-xs font-medium hover:bg-white/10 hover:text-white/50 transition-colors cursor-pointer"
+              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 border border-stone-900/10 text-stone-900/60 text-xs font-medium hover:bg-white/70 hover:text-stone-900/50 transition-colors cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -66,7 +66,7 @@ export default function Navigation() {
             </button>
             <Link
               href="/contact"
-              className="px-5 py-1.5 rounded-full bg-white text-slate-950 font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]"
+              className="px-5 py-1.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-md hover:shadow-lg"
             >
               Start a Project
               <span aria-hidden>→</span>
