@@ -9,6 +9,12 @@ export default function AutomationPage() {
       tech: ['GitHub Actions', 'Claude API', 'Zod', 'Vercel'],
     },
     {
+      title: 'Upcoming Races Sync',
+      description: 'Accepts plain-English race updates via GitHub Actions workflow dispatch or intake notes, transforms them into Zod-validated race entries with Claude structured output, verifies the Next.js build, and opens a Pull Request with a Vercel preview.',
+      status: 'Active',
+      tech: ['GitHub Actions', 'Claude API', 'Zod', 'Vercel'],
+    },
+    {
       title: 'Strava Activity Sync',
       description: 'Automatically pulls training data from Strava every time you open the dashboard. Aggregates by sport, calculates monthly volume, and refreshes tokens seamlessly.',
       status: 'Active',

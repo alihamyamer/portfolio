@@ -1,0 +1,96 @@
+name: Sync Upcoming Races
+
+on:
+  workflow_dispatch:
+    inputs:
+      input:
+        description: 'Describe your race updates (e.g. add, edit, remove, or replace upcoming races)'
+        required: true
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - 'races/**'
+      - '!races/README.md'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-races-data
+  cancel-in-progress: true
+
+jobs:
+  sync-races:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync upcoming races from input
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          RACE_UPDATE_INPUT: ${{ inputs.input }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::error::Missing ANTHROPIC_API_KEY secret. Add it in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          npm run sync:races
+
+      - name: Check for updates in data/races.json
+        id: diff
+        run: |
+          if git diff --quiet -- data/races.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate schema and verify Next.js production build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run validate:races
+          npm run build
+
+      - name: Prepare Pull Request body
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "## Automated Upcoming Races Sync"
+            echo ""
+            if [ -f .sync-summary.md ]; then
+              cat .sync-summary.md
+              rm -f .sync-summary.md
+            else
+              echo "Updated \`data/races.json\` from the latest race update input."
+            fi
+            echo ""
+            echo "---"
+            echo "Review the JSON diff and Vercel Preview Deployment (\`/races\` and \`/dashboard\`) before merging."
+          } > /tmp/sync-races-pr-body.md
+
+      - name: Create or update Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sync-races-data
+          delete-branch: true
+          add-paths: data/races.json
+          commit-message: 'chore(races): sync upcoming races'
+          title: 'chore(races): sync upcoming races'
+          body-path: /tmp/sync-races-pr-body.md
