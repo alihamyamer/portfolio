@@ -17,7 +17,7 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
 
   return (
     <div className={`rounded-2xl bg-white/50 border border-stone-900/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-      <h3 className="text-lg font-medium text-stone-900/60 mb-4">
+      <h3 className="text-lg font-medium text-navy-900/60 mb-4">
         Upcoming Goal Races
       </h3>
       <div className="space-y-3">
@@ -36,15 +36,15 @@ export default function UpcomingRacesCard({ races }: UpcomingRacesCardProps) {
           >
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-stone-900 group-hover:text-cream-700 transition-colors">
+                <div className="font-medium text-navy-900 group-hover:text-navy-700 transition-colors">
                   {race.name}
                 </div>
-                <div className="text-sm text-stone-900/60 mt-1">
+                <div className="text-sm text-navy-900/60 mt-1">
                   {race.date} &bull; {race.location}
                 </div>
               </div>
               <svg
-                className="w-4 h-4 text-stone-400 group-hover:text-cream-700 transition-colors flex-shrink-0"
+                className="w-4 h-4 text-navy-900/40 group-hover:text-navy-700 transition-colors flex-shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

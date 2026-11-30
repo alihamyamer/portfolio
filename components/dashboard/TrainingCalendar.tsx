@@ -95,8 +95,8 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
     <div className="rounded-2xl bg-white/50 border border-stone-900/10 p-6 shadow-sm">
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h3 className="text-lg font-medium text-stone-900/60">Training Calendar</h3>
-          <p className="text-sm text-stone-900/50 mt-0.5">
+          <h3 className="text-lg font-medium text-navy-900/60">Training Calendar</h3>
+          <p className="text-sm text-navy-900/50 mt-0.5">
             Month view with emojis for each activity
           </p>
         </div>
@@ -104,18 +104,18 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
           <button
             type="button"
             onClick={goToPreviousMonth}
-            className="p-1.5 rounded-full bg-white/50 text-stone-900/70 hover:bg-white/70 hover:text-stone-900 transition-colors"
+            className="p-1.5 rounded-full bg-white/50 text-navy-900/70 hover:bg-white/70 hover:text-navy-900 transition-colors"
             aria-label="Previous month"
           >
             ‹
           </button>
-          <span className="text-sm font-medium text-stone-900/80 tabular-nums">
+          <span className="text-sm font-medium text-navy-900/80 tabular-nums">
             {monthLabel}
           </span>
           <button
             type="button"
             onClick={goToNextMonth}
-            className="p-1.5 rounded-full bg-white/50 text-stone-900/70 hover:bg-white/70 hover:text-stone-900 transition-colors"
+            className="p-1.5 rounded-full bg-white/50 text-navy-900/70 hover:bg-white/70 hover:text-navy-900 transition-colors"
             aria-label="Next month"
           >
             ›
@@ -123,7 +123,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2 text-xs text-stone-900/40 mb-2">
+      <div className="grid grid-cols-7 gap-2 text-xs text-navy-900/40 mb-2">
         <div className="text-center">Sun</div>
         <div className="text-center">Mon</div>
         <div className="text-center">Tue</div>
@@ -150,10 +150,10 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
               onClick={() => setSelectedDate(cell.dateStr!)}
               className={`h-16 rounded-xl border text-left px-2 py-1.5 flex flex-col justify-between transition-colors ${
                 isSelected
-                  ? 'bg-white border-stone-900/20 text-slate-950'
+                  ? 'bg-white border-stone-900/20 text-navy-900'
                   : hasActivities
-                    ? 'bg-white/70 border-stone-900/20 text-stone-900/90 hover:bg-white/80'
-                    : 'bg-white/0 border-stone-900/10 text-stone-900/60 hover:bg-white/50'
+                    ? 'bg-white/70 border-stone-900/20 text-navy-900/90 hover:bg-white/80'
+                    : 'bg-white/0 border-stone-900/10 text-navy-900/60 hover:bg-white/50'
               }`}
             >
               <span className="text-xs font-medium">{cell.dayNumber}</span>
@@ -165,7 +165,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
                     ))}
                   </span>
                 ) : (
-                  <span className="text-[10px] text-stone-900/30">—</span>
+                  <span className="text-[10px] text-navy-900/30">—</span>
                 )}
               </div>
             </button>
@@ -176,7 +176,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
       <div className="mt-4 pt-4 border-t border-stone-900/10">
         {selectedDate && selectedActivities.length > 0 ? (
           <div>
-            <h4 className="text-sm font-semibold text-stone-900/80 mb-2">
+            <h4 className="text-sm font-semibold text-navy-900/80 mb-2">
               Activities on{' '}
               {new Date(selectedDate).toLocaleDateString(undefined, {
                 month: 'short',
@@ -184,7 +184,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
                 year: 'numeric',
               })}
             </h4>
-            <ul className="space-y-1.5 text-sm text-stone-900/80">
+            <ul className="space-y-1.5 text-sm text-navy-900/80">
               {selectedActivities.map((activity) => (
                 <li
                   key={activity.id}
@@ -198,7 +198,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
                       {activity.name}
                     </span>
                   </div>
-                  <span className="text-xs text-stone-900/60 tabular-nums">
+                  <span className="text-xs text-navy-900/60 tabular-nums">
                     {formatDuration(activity.movingTimeSeconds)}
                   </span>
                 </li>
@@ -206,7 +206,7 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
             </ul>
           </div>
         ) : (
-          <p className="text-sm text-stone-900/50">
+          <p className="text-sm text-navy-900/50">
             Select a day to see activity name and duration.
           </p>
         )}

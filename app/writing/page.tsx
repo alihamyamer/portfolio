@@ -30,10 +30,10 @@ export default async function WritingPage() {
       <PageTransition className="max-w-4xl mx-auto px-4 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-3">
+            <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-3">
               Writing
             </h1>
-            <p className="text-stone-900/70 max-w-2xl">
+            <p className="text-navy-900/70 max-w-2xl">
               Essays and notes on curiosity, unlearning, building with AI, and endurance training — synced with my Substack.
             </p>
           </div>
@@ -42,7 +42,7 @@ export default async function WritingPage() {
             href={data.publication.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors text-sm whitespace-nowrap"
+            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-white text-navy-900 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors text-sm whitespace-nowrap"
           >
             Subscribe ↗
           </a>

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 41, 37, 36;
+  --foreground-rgb: 30, 58, 95;
   --background-start-rgb: 248, 239, 217;
   --background-end-rgb: 248, 239, 217;
 }
@@ -27,9 +27,9 @@ body {
 /* Dashboard theme - cream with warm accents */
 .dashboard-theme {
   --dashboard-bg: #F8EFD9;
-  --dashboard-accent: #6B5A35;
+  --dashboard-accent: #1E3A5F;
   --dashboard-card: rgba(255, 255, 255, 0.5);
-  --dashboard-text: #1c1917;
+  --dashboard-text: #1E3A5F;
   --dashboard-text-muted: #78716c;
   --dashboard-live: #A88B52;
 }
@@ -45,7 +45,7 @@ body {
 
 /* Essay reader typography */
 .writing-prose {
-  color: rgba(28, 25, 23, 0.86);
+  color: rgba(30, 58, 95, 0.86);
   font-size: 1.0625rem;
   line-height: 1.85;
 }
@@ -61,7 +61,7 @@ body {
 .writing-prose h2,
 .writing-prose h3,
 .writing-prose h4 {
-  color: #1c1917;
+  color: #1E3A5F;
   font-weight: 700;
   line-height: 1.35;
   margin-top: 2.25rem;
@@ -77,20 +77,20 @@ body {
 }
 
 .writing-prose a {
-  color: #6B5A35;
+  color: #1E3A5F;
   text-decoration: underline;
-  text-decoration-color: rgba(107, 90, 53, 0.4);
+  text-decoration-color: rgba(30, 58, 95, 0.4);
   text-underline-offset: 4px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .writing-prose a:hover {
-  color: #3B311C;
-  text-decoration-color: #3B311C;
+  color: #2E5584;
+  text-decoration-color: #2E5584;
 }
 
 .writing-prose strong {
-  color: #1c1917;
+  color: #1E3A5F;
   font-weight: 600;
 }
 
@@ -120,7 +120,7 @@ body {
   border-left: 2px solid rgba(168, 139, 82, 0.6);
   padding-left: 1.25rem;
   margin: 1.75rem 0;
-  color: rgba(28, 25, 23, 0.75);
+  color: rgba(30, 58, 95, 0.75);
   font-style: italic;
 }
 
@@ -149,12 +149,12 @@ body {
   margin-top: 0.625rem;
   text-align: center;
   font-size: 0.8125rem;
-  color: rgba(28, 25, 23, 0.5);
+  color: rgba(30, 58, 95, 0.5);
 }
 
 .writing-prose code {
   background: rgba(28, 25, 23, 0.06);
-  color: #3B311C;
+  color: #2E5584;
   padding: 0.125rem 0.375rem;
   border-radius: 0.375rem;
   font-size: 0.9em;
@@ -171,7 +171,7 @@ body {
 
 .writing-prose pre code {
   background: transparent;
-  color: #292524;
+  color: #1E3A5F;
   padding: 0;
   font-size: 0.875rem;
 }
