@@ -1,0 +1,39 @@
+name: Validate Races Data & Build
+
+on:
+  pull_request:
+    paths:
+      - 'data/races.json'
+      - 'data/races.ts'
+      - 'lib/races-schema.ts'
+      - 'app/races/**'
+      - 'app/dashboard/**'
+      - 'components/dashboard/UpcomingRacesCard.tsx'
+      - 'scripts/sync-races.ts'
+      - 'races/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate data/races.json against Zod schema
+        run: npm run validate:races
+
+      - name: Build Next.js application
+        run: npm run build

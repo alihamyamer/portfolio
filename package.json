@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "sync:about": "tsx scripts/sync-about-from-resume.ts",
-    "validate:about": "tsx scripts/sync-about-from-resume.ts --validate-only"
+    "validate:about": "tsx scripts/sync-about-from-resume.ts --validate-only",
+    "sync:races": "tsx scripts/sync-races.ts",
+    "validate:races": "tsx scripts/sync-races.ts --validate-only",
+    "validate": "npm run validate:about && npm run validate:races"
   },
   "dependencies": {
     "lenis": "^1.3.17",
