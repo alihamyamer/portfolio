@@ -23,7 +23,7 @@ export default function Navigation() {
           {/* Brand */}
           <Link
             href="/"
-            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-cream-900 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
+            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-navy-900 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
           >
             ali-amer
           </Link>
@@ -40,8 +40,8 @@ export default function Navigation() {
                   href={href}
                   className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-cream-500/20 text-cream-900'
-                      : 'text-stone-900/60 hover:text-stone-800 hover:bg-white/60'
+                      ? 'bg-cream-500/20 text-navy-900'
+                      : 'text-navy-900/60 hover:text-navy-900 hover:bg-white/60'
                   }`}
                 >
                   {label}
@@ -54,7 +54,7 @@ export default function Navigation() {
           <div className="flex items-center gap-3">
             <button 
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 border border-stone-900/10 text-stone-900/60 text-xs font-medium hover:bg-white/70 hover:text-stone-900/50 transition-colors cursor-pointer"
+              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 border border-stone-900/10 text-navy-900/60 text-xs font-medium hover:bg-white/70 hover:text-navy-900/50 transition-colors cursor-pointer"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -66,7 +66,7 @@ export default function Navigation() {
             </button>
             <Link
               href="/contact"
-              className="px-5 py-1.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-md hover:shadow-lg"
+              className="px-5 py-1.5 rounded-full bg-white text-navy-900 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-md hover:shadow-lg"
             >
               Start a Project
               <span aria-hidden>→</span>

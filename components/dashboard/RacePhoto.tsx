@@ -28,7 +28,7 @@ export default function RacePhoto() {
         priority
       />
       <div className="bg-white/50 px-5 py-3">
-        <p className="text-sm text-stone-900/60">
+        <p className="text-sm text-navy-900/60">
           Ironman 70.3 Victoria &mdash; May 2025
         </p>
       </div>
