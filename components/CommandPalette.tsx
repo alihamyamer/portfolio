@@ -12,6 +12,7 @@ const links = [
   { href: '/', label: 'Home', icon: '🏠' },
   { href: '/about', label: 'About', icon: '👤' },
   { href: '/projects', label: 'Projects', icon: '💻' },
+  { href: '/projects/gta-housing', label: 'GTA Housing Analytics', icon: '🏡' },
   { href: '/writing', label: 'Writing', icon: '✍️' },
   { href: '/dashboard', label: 'Training Dashboard', icon: '🏃' },
   { href: '/races', label: 'Races', icon: '🏅' },
