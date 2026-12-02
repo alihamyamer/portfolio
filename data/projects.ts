@@ -8,6 +8,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: '5',
+    title: 'Staging Studio',
+    description:
+      'Upload a listing photo and dress the room with furniture, art, and paint. The shell of the room stays as shot, and the export can be marked virtually staged.',
+    liveLink: '/stage',
+    githubLink: 'https://github.com/ali-amer/portfolio',
+  },
+  {
     id: '1',
     title: 'Training Dashboard',
     description: 'A real-time training dashboard connected to Strava API. Tracks cycling, running, and swimming volume with period filtering and monthly breakdowns.',

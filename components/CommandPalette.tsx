@@ -12,6 +12,7 @@ const links = [
   { href: '/', label: 'Home', section: '00', subtitle: 'Overview & dispatches' },
   { href: '/about', label: 'About', section: '01', subtitle: 'Background & experience' },
   { href: '/projects', label: 'Projects', section: '02', subtitle: 'Selected engineering work' },
+  { href: '/stage', label: 'Staging Studio', section: '02', subtitle: 'Virtually stage a room for sale' },
   { href: '/writing', label: 'Writing', section: '03', subtitle: 'Essays & Substack dispatches' },
   { href: '/dashboard', label: 'Training Dashboard', section: '04', subtitle: 'Live Strava volume & calendar' },
   { href: '/races', label: 'Races', section: '05', subtitle: 'Upcoming endurance calendar' },
