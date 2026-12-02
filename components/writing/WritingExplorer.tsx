@@ -102,13 +102,11 @@ export default function WritingExplorer({
   return (
     <div className="space-y-8">
       {/* Substack Sync Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/50 rounded-2xl border border-stone-900/10 px-4 py-3 text-xs text-stone-900/70">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-paper-card rounded-2xl border border-paper-border px-5 py-3.5 text-xs shadow-editorial">
+        <div className="flex flex-wrap items-center gap-2.5 text-ink-secondary">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              syncMode === 'live'
-                ? 'bg-cream-500 shadow-[0_0_8px_rgba(168,139,82,0.8)]'
-                : 'bg-amber-400'
+              syncMode === 'live' ? 'bg-forest' : 'bg-terracotta'
             }`}
           />
           <span>
@@ -117,26 +115,26 @@ export default function WritingExplorer({
               href={publication.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-stone-900 font-medium hover:text-cream-700 transition-colors"
+              className="text-ink font-medium hover:text-terracotta transition-colors"
             >
               {publication.name}
             </a>
           </span>
-          <span className="text-stone-900/30">•</span>
-          <span className="text-stone-900/50">
+          <span className="text-paper-border">/</span>
+          <span className="font-mono text-ink-muted">
             Updated {formatPublishedDate(lastSyncedAt)}
           </span>
         </div>
 
         <div className="flex items-center gap-3">
           {syncFeedback ? (
-            <span className="text-cream-900 font-medium">{syncFeedback}</span>
+            <span className="font-mono text-forest font-medium">{syncFeedback}</span>
           ) : null}
           <button
             type="button"
             onClick={handleSyncNow}
             disabled={syncing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 hover:bg-white/80 border border-stone-900/10 text-stone-900/90 font-medium transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-paper-subtle hover:bg-paper-muted border border-paper-border text-ink font-mono text-[11px] uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
           >
             <svg
               className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`}
@@ -147,7 +145,7 @@ export default function WritingExplorer({
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
+                strokeWidth={1.75}
                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
               />
             </svg>
@@ -164,10 +162,10 @@ export default function WritingExplorer({
               <button
                 type="button"
                 onClick={() => setSelectedTag(null)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
                   selectedTag === null
-                    ? 'bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm'
-                    : 'bg-white/50 text-stone-900/70 border border-stone-900/10 hover:bg-white/70 hover:text-stone-900'
+                    ? 'bg-ink text-paper-card shadow-sm'
+                    : 'bg-paper-card text-ink-secondary border border-paper-border hover:border-ink-muted hover:text-ink'
                 }`}
               >
                 All ({posts.length})
@@ -179,10 +177,10 @@ export default function WritingExplorer({
                   onClick={() =>
                     setSelectedTag((prev) => (prev === tag ? null : tag))
                   }
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
                     selectedTag === tag
-                      ? 'bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm'
-                      : 'bg-white/50 text-stone-900/70 border border-stone-900/10 hover:bg-white/70 hover:text-stone-900'
+                      ? 'bg-terracotta text-paper-card shadow-sm'
+                      : 'bg-paper-card text-ink-secondary border border-paper-border hover:border-ink-muted hover:text-ink'
                   }`}
                 >
                   #{tag}
@@ -195,7 +193,7 @@ export default function WritingExplorer({
 
           <div className="relative w-full sm:w-64">
             <svg
-              className="w-4 h-4 text-stone-900/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -203,7 +201,7 @@ export default function WritingExplorer({
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
+                strokeWidth={1.75}
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
@@ -213,7 +211,7 @@ export default function WritingExplorer({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search essays..."
               aria-label="Search essays"
-              className="w-full pl-9 pr-4 py-2 rounded-full bg-white/50 border border-stone-900/10 text-sm text-stone-900 placeholder-stone-900/40 focus:outline-none focus:ring-2 focus:ring-cream-500/40 focus:border-cream-500/50"
+              className="w-full pl-9 pr-4 py-2 rounded-full bg-paper-card border border-paper-border text-sm text-ink placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
             />
           </div>
         </div>
@@ -221,8 +219,8 @@ export default function WritingExplorer({
 
       {/* Essays List */}
       {filteredPosts.length === 0 ? (
-        <div className="bg-white/50 rounded-2xl border border-stone-900/10 p-10 text-center">
-          <p className="text-stone-900/70 mb-3">
+        <div className="bg-paper-card rounded-2xl border border-paper-border p-10 text-center shadow-editorial">
+          <p className="text-ink-secondary text-sm mb-3">
             No essays matched your filter.
           </p>
           <button
@@ -231,69 +229,69 @@ export default function WritingExplorer({
               setSelectedTag(null);
               setSearchQuery('');
             }}
-            className="text-sm text-cream-900 hover:text-cream-700 font-medium cursor-pointer"
+            className="font-mono text-xs uppercase tracking-wider text-terracotta hover:text-terracotta-hover cursor-pointer"
           >
             Clear filters
           </button>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {filteredPosts.map((post) => (
             <article
               key={post.slug}
-              className="group bg-white/50 rounded-2xl border border-stone-900/10 hover:border-cream-500/30 shadow-sm p-6 md:p-8 transition-colors"
+              className="group bg-paper-card rounded-2xl border border-paper-border hover:border-terracotta-border shadow-editorial hover:shadow-editorial-hover p-7 md:p-8 transition-all duration-300"
             >
               <div className="flex flex-col md:flex-row gap-6 justify-between">
                 <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-stone-900/60 mb-3">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted mb-3">
                     <time dateTime={post.publishedAt}>
                       {formatPublishedDate(post.publishedAt)}
                     </time>
-                    <span aria-hidden>•</span>
+                    <span aria-hidden="true">&middot;</span>
                     <span>{post.readingTimeMinutes} min read</span>
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-full bg-cream-500/20 text-cream-900 border border-cream-500/20 font-medium"
+                        className="px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta border border-terracotta-border text-[11px]"
                       >
                         #{tag}
                       </span>
                     ))}
                   </div>
 
-                  <h2 className="text-2xl font-bold text-stone-900 group-hover:text-cream-700 transition-colors mb-1.5">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ink group-hover:text-terracotta transition-colors mb-2 leading-snug">
                     <Link href={`/writing/${post.slug}`}>{post.title}</Link>
                   </h2>
 
                   {post.subtitle ? (
-                    <p className="text-stone-900/90 font-medium text-sm mb-3">
+                    <p className="font-serif italic text-ink-secondary text-base mb-3">
                       {post.subtitle}
                     </p>
                   ) : null}
 
-                  <p className="text-stone-900/70 text-sm leading-relaxed mb-5">
+                  <p className="text-ink-secondary text-sm leading-relaxed mb-5">
                     {post.excerpt}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-sm font-medium">
+                  <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
                     <Link
                       href={`/writing/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-cream-900 hover:text-cream-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-terracotta hover:text-terracotta-hover uppercase tracking-wider font-medium transition-colors"
                     >
                       Read essay
-                      <span aria-hidden>→</span>
+                      <span aria-hidden="true">&rarr;</span>
                     </Link>
 
                     <a
                       href={post.canonicalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-stone-900/60 hover:text-stone-900 transition-colors"
+                      className="inline-flex items-center gap-1 text-ink-muted hover:text-ink transition-colors"
                     >
                       {post.source === 'substack'
                         ? 'Open on Substack'
                         : 'Permalink'}
-                      <span aria-hidden>↗</span>
+                      <span aria-hidden="true">&#8599;</span>
                     </a>
                   </div>
                 </div>
@@ -301,7 +299,7 @@ export default function WritingExplorer({
                 {post.coverImage ? (
                   <Link
                     href={`/writing/${post.slug}`}
-                    className="md:w-44 md:h-36 shrink-0 overflow-hidden rounded-xl border border-stone-900/10 bg-cream-100"
+                    className="md:w-48 md:h-36 shrink-0 overflow-hidden rounded-xl border border-paper-border bg-paper-subtle"
                   >
                     <img
                       src={post.coverImage}
@@ -318,12 +316,15 @@ export default function WritingExplorer({
       )}
 
       {/* Substack Newsletter Callout */}
-      <section className="bg-white/50 rounded-2xl border border-stone-900/10 shadow-sm p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="bg-paper-card rounded-2xl border border-paper-border shadow-editorial p-7 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div>
-          <h2 className="text-xl font-bold text-stone-900 mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest mb-1">
+            Newsletter
+          </p>
+          <h2 className="font-serif text-2xl font-medium text-ink mb-1.5">
             Subscribe to {publication.name}
           </h2>
-          <p className="text-stone-900/70 text-sm leading-relaxed max-w-xl">
+          <p className="text-ink-secondary text-sm leading-relaxed max-w-xl">
             Get new essays on building AI systems, unlearning, curiosity, and endurance delivered straight to your inbox via Substack.
           </p>
         </div>
@@ -333,13 +334,13 @@ export default function WritingExplorer({
             href={publication.subscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors text-sm"
+            className="px-6 py-2.5 rounded-full bg-ink text-paper-card hover:bg-terracotta transition-colors font-medium text-sm shadow-editorial"
           >
             Subscribe on Substack
           </a>
           <a
             href="/writing/feed.xml"
-            className="px-4 py-2.5 rounded-full bg-white/50 border border-stone-900/15 text-stone-900/80 hover:bg-white/70 hover:text-stone-900 transition-colors text-sm font-medium"
+            className="px-4 py-2.5 rounded-full bg-paper-subtle border border-paper-border text-ink-secondary hover:border-ink-muted hover:text-ink transition-colors font-mono text-xs uppercase tracking-wider"
           >
             RSS
           </a>

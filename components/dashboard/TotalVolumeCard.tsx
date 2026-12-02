@@ -32,45 +32,66 @@ export default function TotalVolumeCard({
   }, []);
 
   const sports = [
-    { label: 'CYCLING', seconds: bySport.cycling, color: 'text-amber-600' },
-    { label: 'RUNNING', seconds: bySport.running, color: 'text-cream-900' },
-    { label: 'SWIMMING', seconds: bySport.swimming, color: 'text-blue-600' },
+    {
+      label: 'Cycling',
+      seconds: bySport.cycling,
+      dotColor: 'bg-terracotta',
+      textColor: 'text-terracotta',
+    },
+    {
+      label: 'Running',
+      seconds: bySport.running,
+      dotColor: 'bg-forest',
+      textColor: 'text-forest',
+    },
+    {
+      label: 'Swimming',
+      seconds: bySport.swimming,
+      dotColor: 'bg-slatewater',
+      textColor: 'text-slatewater',
+    },
   ];
 
   return (
-    <div className={`rounded-2xl bg-white/50 border border-stone-900/10 p-6 shadow-sm transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+    <div
+      className={`rounded-2xl bg-paper-card border border-paper-border p-7 shadow-editorial transition-all duration-700 ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      }`}
+    >
       <div className="flex items-start justify-between mb-6">
-        <h3 className="text-lg font-medium text-stone-900/60">
-          Total Training Volume ({year})
-        </h3>
-        <svg
-          className="w-8 h-8 text-cream-900/60"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-          />
-        </svg>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-1">
+            Cumulative Output
+          </p>
+          <h3 className="font-serif text-xl font-medium text-ink">
+            Total Training Volume ({year})
+          </h3>
+        </div>
+        <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-forest-soft text-forest border border-forest-border">
+          HRS
+        </span>
       </div>
-      <div className="mb-6">
-        <span className="text-5xl font-bold text-stone-900 tabular-nums">
+
+      <div className="mb-7 pb-6 border-b border-paper-muted">
+        <span className="font-serif text-5xl sm:text-6xl font-medium text-ink tabular-nums tracking-tight">
           {animatedHours.toFixed(1)}
         </span>
-        <span className="text-xl text-stone-900/50 ml-2">hours</span>
+        <span className="font-serif italic text-xl text-ink-muted ml-2.5">
+          hours
+        </span>
       </div>
+
       <div className="space-y-3">
-        {sports.map(({ label, seconds, color }) => (
+        {sports.map(({ label, seconds, dotColor, textColor }) => (
           <div
             key={label}
-            className="flex items-center justify-between py-2 border-b border-stone-900/10 last:border-0"
+            className="flex items-center justify-between py-2 border-b border-paper-muted/70 last:border-0"
           >
-            <span className={`text-sm font-medium ${color}`}>{label}</span>
-            <span className="text-stone-900/80 font-medium tabular-nums">
+            <span className={`inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] font-medium ${textColor}`}>
+              <span className={`w-2 h-2 rounded-full ${dotColor}`} />
+              {label}
+            </span>
+            <span className="font-mono text-sm text-ink font-medium tabular-nums">
               <AnimatedDuration seconds={seconds} />
             </span>
           </div>

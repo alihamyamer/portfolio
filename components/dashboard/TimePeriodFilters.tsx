@@ -26,23 +26,28 @@ export default function TimePeriodFilters({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {FILTERS.map(({ value, label }) => (
-        <button
-          key={value}
-          onClick={() => onPeriodChange(value)}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-            period === value
-              ? 'bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm'
-              : 'bg-white/50 text-stone-900/70 border border-stone-900/10 hover:bg-white/50 hover:text-stone-900'
-          }`}
-        >
-          {label}
-        </button>
-      ))}
+      <div className="inline-flex items-center p-1 rounded-full bg-paper-subtle border border-paper-border">
+        {FILTERS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => onPeriodChange(value)}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wide transition-colors ${
+              period === value
+                ? 'bg-ink text-paper-card shadow-sm'
+                : 'text-ink-secondary hover:text-ink'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <select
         value={year}
         onChange={(e) => onYearChange(parseInt(e.target.value, 10))}
-        className="px-4 py-2 rounded-full bg-white/50 text-stone-900/70 border border-stone-900/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cream-500/50"
+        aria-label="Select training year"
+        className="px-3.5 py-2 rounded-full bg-paper-card text-ink border border-paper-border text-xs font-mono focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
       >
         {years.map((y) => (
           <option key={y} value={y}>

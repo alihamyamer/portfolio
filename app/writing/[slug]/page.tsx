@@ -25,13 +25,13 @@ export async function generateMetadata({
   const resolved = await getWritingPostBySlug(slug);
   if (!resolved) {
     return {
-      title: 'Essay Not Found | ali-amer',
+      title: 'Essay Not Found | Ali Amer',
     };
   }
 
   const { post } = resolved;
   return {
-    title: `${post.title} | ali-amer`,
+    title: `${post.title} | Ali Amer`,
     description: post.subtitle || post.excerpt,
     alternates: {
       canonical: post.canonicalUrl,
@@ -84,55 +84,55 @@ export default async function EssayPage({ params }: EssayPageProps) {
     !bodyAlreadyIncludesImage(post.contentHtml, post.coverImage);
 
   return (
-    <div className="min-h-screen pt-28">
-      <PageTransition className="max-w-3xl mx-auto px-4 py-12">
+    <div className="min-h-screen pt-28 pb-12">
+      <PageTransition className="max-w-3xl mx-auto px-5 sm:px-8 pt-6">
         <div className="mb-8">
           <Link
             href="/writing"
-            className="inline-flex items-center gap-2 text-sm text-stone-900/60 hover:text-cream-700 transition-colors font-medium"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted hover:text-terracotta transition-colors"
           >
-            <span aria-hidden>←</span>
+            <span aria-hidden="true">&larr;</span>
             Back to Writing
           </Link>
         </div>
 
-        <article className="bg-white/50 rounded-2xl border border-stone-900/10 shadow-sm p-6 sm:p-8 md:p-10">
-          <header className="border-b border-stone-900/10 pb-6 mb-8">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-stone-900/60 mb-4">
+        <article className="bg-paper-card rounded-2xl border border-paper-border shadow-editorial p-7 sm:p-10 md:p-12">
+          <header className="border-b border-paper-border pb-7 mb-9">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-ink-muted mb-5">
               <time dateTime={post.publishedAt}>
                 {formatFullDate(post.publishedAt)}
               </time>
-              <span aria-hidden>•</span>
+              <span aria-hidden="true">&middot;</span>
               <span>{post.readingTimeMinutes} min read</span>
-              <span aria-hidden>•</span>
+              <span aria-hidden="true">&middot;</span>
               <span>{data.publication.author}</span>
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-0.5 rounded-full bg-cream-500/20 text-cream-900 border border-cream-500/20 font-medium"
+                  className="px-2.5 py-0.5 rounded-full bg-terracotta-soft text-terracotta border border-terracotta-border font-mono text-[11px]"
                 >
                   #{tag}
                 </span>
               ))}
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-stone-900 leading-tight mb-3">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-ink leading-tight tracking-tight mb-4">
               {post.title}
             </h1>
 
             {post.subtitle ? (
-              <p className="text-lg text-stone-900/75 leading-relaxed">
+              <p className="font-serif italic text-xl text-ink-secondary leading-relaxed">
                 {post.subtitle}
               </p>
             ) : null}
           </header>
 
           {showHeaderCover && post.coverImage ? (
-            <div className="mb-8">
+            <div className="mb-9">
               <img
                 src={post.coverImage}
                 alt={post.title}
-                className="w-full max-h-[30rem] object-cover rounded-2xl border border-stone-900/10"
+                className="w-full max-h-[30rem] object-cover rounded-xl border border-paper-border"
               />
             </div>
           ) : null}
@@ -144,31 +144,31 @@ export default async function EssayPage({ params }: EssayPageProps) {
             />
           ) : (
             <div className="space-y-6">
-              <p className="text-stone-900/80 leading-relaxed text-lg">
+              <p className="text-ink-secondary leading-relaxed text-lg">
                 {post.excerpt}
               </p>
               <a
                 href={post.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-paper-card hover:bg-terracotta transition-colors font-medium text-sm"
               >
                 Continue reading on Substack
-                <span aria-hidden>↗</span>
+                <span aria-hidden="true">&#8599;</span>
               </a>
             </div>
           )}
         </article>
 
         {/* Footer CTA linking back to Substack */}
-        <div className="mt-8 bg-white/50 rounded-2xl border border-stone-900/10 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-8 bg-paper-card rounded-2xl border border-paper-border shadow-editorial p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-sm font-semibold text-stone-900 mb-1">
+            <div className="font-serif text-lg font-medium text-ink mb-1">
               {post.source === 'substack'
                 ? `Originally published on ${data.publication.name}`
-                : `Enjoyed this essay?`}
+                : 'Enjoyed this essay?'}
             </div>
-            <p className="text-xs text-stone-900/65">
+            <p className="text-xs text-ink-secondary">
               Subscribe on Substack to get future essays in your inbox or join the discussion.
             </p>
           </div>
@@ -179,16 +179,16 @@ export default async function EssayPage({ params }: EssayPageProps) {
                 href={post.canonicalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full bg-white/50 border border-stone-900/15 text-stone-900/85 hover:bg-white/70 hover:text-stone-900 transition-colors text-xs font-medium"
+                className="px-4 py-2 rounded-full bg-paper-subtle border border-paper-border text-ink-secondary hover:border-ink-muted hover:text-ink transition-colors text-xs font-medium"
               >
-                View on Substack ↗
+                View on Substack &#8599;
               </a>
             ) : null}
             <a
               href={data.publication.subscribeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm hover:bg-cream-100 transition-colors text-xs font-medium"
+              className="px-5 py-2 rounded-full bg-ink text-paper-card hover:bg-terracotta transition-colors text-xs font-medium"
             >
               Subscribe
             </a>

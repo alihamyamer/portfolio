@@ -11,8 +11,7 @@ import UpcomingRacesCard from '@/components/dashboard/UpcomingRacesCard';
 import MonthlyVolumeCard from '@/components/dashboard/MonthlyVolumeCard';
 import TrainingCalendar from '@/components/dashboard/TrainingCalendar';
 import { races } from '@/data/races';
-import type { Period } from '@/lib/activity-providers/types';
-import type { ActivitiesResponse } from '@/lib/activity-providers/types';
+import type { Period, ActivitiesResponse } from '@/lib/activity-providers/types';
 
 function DashboardContent() {
   const [period, setPeriod] = useState<Period>('ytd');
@@ -57,19 +56,26 @@ function DashboardContent() {
 
   return (
     <DashboardLayout>
-      <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <PageTransition className="max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-12">
+        {/* Editorial Header */}
+        <header className="pt-6 pb-8 border-b border-paper-border mb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
-            <LiveIndicator
-              source={data?.connected ? data.source : null}
-              lastUpdated={data?.lastUpdated}
-            />
-            <h1 className="text-3xl md:text-4xl font-bold text-stone-900 mt-2">
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-terracotta">
+                04 / Field Log
+              </span>
+              <span className="text-paper-border">/</span>
+              <LiveIndicator
+                source={data?.connected ? data.source : null}
+                lastUpdated={data?.lastUpdated}
+              />
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink">
               Training Dashboard
             </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+
+          <div className="flex flex-wrap items-center gap-3">
             <TimePeriodFilters
               period={period}
               year={year}
@@ -77,32 +83,28 @@ function DashboardContent() {
               onYearChange={setYear}
             />
           </div>
-        </div>
+        </header>
 
         {loading && (
-          <div className="mb-6 p-4 rounded-xl bg-white/50 border border-stone-900/10 text-stone-900/50 text-sm shadow-sm">
-            Loading activities...
+          <div className="mb-6 px-4 py-3 rounded-xl bg-paper-card border border-paper-border text-ink-secondary font-mono text-xs shadow-editorial">
+            Syncing training activities...
           </div>
         )}
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+          <div className="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
             {error}
           </div>
         )}
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <TotalVolumeCard
-              totalSeconds={data?.totalSeconds ?? 0}
-              bySport={data?.bySport ?? { cycling: 0, running: 0, swimming: 0, other: 0 }}
-              year={year}
-            />
-          </div>
-          <div>
-            <UpcomingRacesCard races={races} />
-          </div>
+          <TotalVolumeCard
+            totalSeconds={data?.totalSeconds ?? 0}
+            bySport={data?.bySport ?? { cycling: 0, running: 0, swimming: 0, other: 0 }}
+            year={year}
+          />
+          <UpcomingRacesCard races={races} />
         </div>
 
         <div className="mt-6 space-y-6">
@@ -119,7 +121,13 @@ function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<div className="dashboard-theme min-h-screen pt-28 flex items-center justify-center text-stone-900/70">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="dashboard-theme min-h-screen pt-28 flex items-center justify-center font-mono text-xs uppercase tracking-widest text-ink-muted">
+          Loading field log...
+        </div>
+      }
+    >
       <DashboardContent />
     </Suspense>
   );

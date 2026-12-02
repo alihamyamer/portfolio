@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -10,26 +11,36 @@ const navLinks = [
   { href: '/writing', label: 'Writing' },
   { href: '/dashboard', label: 'Training' },
   { href: '/races', label: 'Races' },
-  { href: '/contact', label: 'Get in Touch' },
 ];
 
 export default function Navigation() {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const openCommandPalette = () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+  };
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl rounded-full bg-cream-50/80 backdrop-blur-md border border-stone-900/10 shadow-lg shadow-stone-900/5">
-      <div className="px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
-          {/* Brand */}
-          <Link
-            href="/"
-            className="px-4 py-1.5 rounded-full border border-cream-500/30 text-cream-900 font-medium hover:border-cream-400 hover:bg-cream-100/10 transition-colors whitespace-nowrap"
-          >
-            ali-amer
+    <header className="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-paper-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Editorial Wordmark */}
+          <Link href="/" className="flex items-baseline gap-2.5 group">
+            <span className="font-serif text-xl font-medium tracking-tight text-ink group-hover:text-terracotta transition-colors">
+              ali-amer<span className="text-terracotta">.</span>
+            </span>
+            <span className="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted border-l border-paper-border pl-2.5">
+              YYZ
+            </span>
           </Link>
 
-          {/* Nav links */}
-          <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {navLinks.map(({ href, label }) => {
               const isActive =
                 pathname === href ||
@@ -38,42 +49,97 @@ export default function Navigation() {
                 <Link
                   key={href}
                   href={href}
-                  className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-cream-500/20 text-cream-900'
-                      : 'text-stone-900/60 hover:text-stone-800 hover:bg-white/60'
+                      ? 'text-ink'
+                      : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   {label}
+                  {isActive && (
+                    <span className="absolute inset-x-3.5 -bottom-[13px] h-[2px] bg-terracotta rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-paper-card border border-paper-border text-ink-secondary text-xs font-mono hover:border-ink-muted hover:text-ink transition-colors cursor-pointer"
+              aria-label="Open command palette"
+            >
+              <svg className="w-3.5 h-3.5 text-ink-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span className="tracking-tight">&#8984;K</span>
+            </button>
+
+            <Link
+              href="/contact"
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
+                pathname === '/contact'
+                  ? 'bg-terracotta text-paper-card'
+                  : 'bg-ink text-paper-card hover:bg-terracotta'
+              }`}
+            >
+              <span>Get in Touch</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-paper-border bg-paper-card text-ink hover:bg-paper-subtle transition-colors"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-paper-border bg-paper-card px-5 py-4 shadow-editorial">
+          <div className="flex flex-col space-y-1">
+            {[...navLinks, { href: '/contact', label: 'Get in Touch' }].map(({ href, label }, idx) => {
+              const isActive =
+                pathname === href ||
+                (href !== '/' && pathname.startsWith(href));
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-terracotta-soft text-terracotta'
+                      : 'text-ink-secondary hover:bg-paper-subtle hover:text-ink'
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span className="font-mono text-[11px] text-ink-muted">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </Link>
               );
             })}
           </div>
-
-          {/* CTA & Command Hint */}
-          <div className="flex items-center gap-3">
-            <button 
-              onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))}
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 border border-stone-900/10 text-stone-900/60 text-xs font-medium hover:bg-white/70 hover:text-stone-900/50 transition-colors cursor-pointer"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <div className="flex items-center gap-0.5">
-                <kbd className="font-sans">⌘</kbd>
-                <kbd className="font-sans">K</kbd>
-              </div>
-            </button>
-            <Link
-              href="/contact"
-              className="px-5 py-1.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors flex items-center gap-2 text-sm whitespace-nowrap shadow-md hover:shadow-lg"
-            >
-              Start a Project
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 }

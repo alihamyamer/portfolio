@@ -1,5 +1,3 @@
-'use client';
-
 interface LiveIndicatorProps {
   source: 'strava' | 'garmin' | null;
   lastUpdated?: string;
@@ -8,9 +6,9 @@ interface LiveIndicatorProps {
 export default function LiveIndicator({ source, lastUpdated }: LiveIndicatorProps) {
   if (!source) {
     return (
-      <div className="flex items-center gap-2 text-stone-900/50 text-sm">
-        <span className="inline-block w-2 h-2 rounded-full bg-gray-300" />
-        Not connected
+      <div className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
+        <span className="inline-block w-2 h-2 rounded-full bg-paper-muted border border-ink-muted/40" />
+        <span className="uppercase tracking-wider">Not connected</span>
       </div>
     );
   }
@@ -24,10 +22,12 @@ export default function LiveIndicator({ source, lastUpdated }: LiveIndicatorProp
     : '--';
 
   return (
-    <div className="flex items-center gap-2 text-stone-900/70 text-sm">
-      <span className="inline-block w-2 h-2 rounded-full bg-cream-500 animate-pulse" />
-      <span className="font-medium text-cream-900">LIVE FROM {source.toUpperCase()}</span>
-      <span className="text-stone-900/50">UPDATED {time}</span>
+    <div className="inline-flex items-center gap-2 font-mono text-xs">
+      <span className="inline-block w-2 h-2 rounded-full bg-forest animate-pulse" />
+      <span className="font-medium uppercase tracking-wider text-forest">
+        Live from {source}
+      </span>
+      <span className="text-ink-muted">&middot; {time}</span>
     </div>
   );
 }

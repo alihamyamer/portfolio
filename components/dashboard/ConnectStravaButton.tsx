@@ -1,30 +1,28 @@
-'use client';
-
 interface ConnectStravaButtonProps {
   connected: boolean;
 }
 
 export default function ConnectStravaButton({ connected }: ConnectStravaButtonProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2.5">
       {connected ? (
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-50 text-cream-900 font-medium border border-cream-400">
-          <span className="inline-block w-2 h-2 rounded-full bg-cream-500" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-soft text-forest font-mono text-xs uppercase tracking-wider border border-forest-border">
+          <span className="inline-block w-2 h-2 rounded-full bg-forest" />
           Connected
         </div>
       ) : (
         <a
           href="/api/auth/strava"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 ring-1 ring-stone-900/10 shadow-sm font-medium hover:bg-cream-100 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-paper-card font-medium text-sm hover:bg-terracotta-hover transition-colors shadow-editorial"
         >
-          Connect Strava
-          <span aria-hidden>→</span>
+          <span>Connect Strava</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       )}
       <button
         type="button"
         disabled
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 text-stone-900/50 font-medium cursor-not-allowed text-sm"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-paper-subtle border border-paper-border text-ink-muted font-mono text-xs cursor-not-allowed"
         title="Garmin Connect API requires developer approval"
       >
         Connect Garmin (Coming soon)

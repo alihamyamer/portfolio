@@ -46,10 +46,10 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
   }, [daily]);
 
   const year = currentMonth.getFullYear();
-  const monthIndex = currentMonth.getMonth(); // 0-11
+  const monthIndex = currentMonth.getMonth();
 
   const firstDayOfMonth = new Date(year, monthIndex, 1);
-  const firstWeekday = firstDayOfMonth.getDay(); // 0-6, Sunday first
+  const firstWeekday = firstDayOfMonth.getDay();
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
   const calendarCells: Array<{ dateStr: string | null; dayNumber: number | null }> = [];
@@ -92,38 +92,41 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
   };
 
   return (
-    <div className="rounded-2xl bg-white/50 border border-stone-900/10 p-6 shadow-sm">
-      <div className="flex items-start justify-between mb-4">
+    <div className="rounded-2xl bg-paper-card border border-paper-border p-7 shadow-editorial">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="text-lg font-medium text-stone-900/60">Training Calendar</h3>
-          <p className="text-sm text-stone-900/50 mt-0.5">
-            Month view with emojis for each activity
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-1">
+            Daily Log
           </p>
+          <h3 className="font-serif text-xl font-medium text-ink">
+            Training Calendar
+          </h3>
         </div>
+
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={goToPreviousMonth}
-            className="p-1.5 rounded-full bg-white/50 text-stone-900/70 hover:bg-white/70 hover:text-stone-900 transition-colors"
+            className="w-8 h-8 rounded-full border border-paper-border bg-paper text-ink-secondary hover:border-ink-muted hover:text-ink transition-colors flex items-center justify-center"
             aria-label="Previous month"
           >
-            ‹
+            &lsaquo;
           </button>
-          <span className="text-sm font-medium text-stone-900/80 tabular-nums">
+          <span className="font-mono text-xs uppercase tracking-wider text-ink font-medium min-w-[130px] text-center tabular-nums">
             {monthLabel}
           </span>
           <button
             type="button"
             onClick={goToNextMonth}
-            className="p-1.5 rounded-full bg-white/50 text-stone-900/70 hover:bg-white/70 hover:text-stone-900 transition-colors"
+            className="w-8 h-8 rounded-full border border-paper-border bg-paper text-ink-secondary hover:border-ink-muted hover:text-ink transition-colors flex items-center justify-center"
             aria-label="Next month"
           >
-            ›
+            &rsaquo;
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2 text-xs text-stone-900/40 mb-2">
+      <div className="grid grid-cols-7 gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-2">
         <div className="text-center">Sun</div>
         <div className="text-center">Mon</div>
         <div className="text-center">Tue</div>
@@ -148,16 +151,18 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
               key={cell.dateStr}
               type="button"
               onClick={() => setSelectedDate(cell.dateStr!)}
-              className={`h-16 rounded-xl border text-left px-2 py-1.5 flex flex-col justify-between transition-colors ${
+              className={`h-16 rounded-xl border text-left px-2.5 py-1.5 flex flex-col justify-between transition-colors ${
                 isSelected
-                  ? 'bg-white border-stone-900/20 text-slate-950'
+                  ? 'bg-ink border-ink text-paper-card'
                   : hasActivities
-                    ? 'bg-white/70 border-stone-900/20 text-stone-900/90 hover:bg-white/80'
-                    : 'bg-white/0 border-stone-900/10 text-stone-900/60 hover:bg-white/50'
+                    ? 'bg-forest-soft border-forest-border text-ink hover:border-forest'
+                    : 'bg-paper/60 border-paper-border/80 text-ink-secondary hover:bg-paper-subtle'
               }`}
             >
-              <span className="text-xs font-medium">{cell.dayNumber}</span>
-              <div className="text-base leading-none">
+              <span className="font-mono text-[11px] font-medium tabular-nums">
+                {cell.dayNumber}
+              </span>
+              <div className="text-sm leading-none">
                 {hasActivities ? (
                   <span className="flex flex-wrap gap-0.5">
                     {activities.map((a, i) => (
@@ -165,7 +170,13 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
                     ))}
                   </span>
                 ) : (
-                  <span className="text-[10px] text-stone-900/30">—</span>
+                  <span
+                    className={`text-[10px] ${
+                      isSelected ? 'text-paper-card/50' : 'text-ink-muted/40'
+                    }`}
+                  >
+                    &mdash;
+                  </span>
                 )}
               </div>
             </button>
@@ -173,32 +184,32 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-stone-900/10">
+      <div className="mt-5 pt-5 border-t border-paper-muted">
         {selectedDate && selectedActivities.length > 0 ? (
           <div>
-            <h4 className="text-sm font-semibold text-stone-900/80 mb-2">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-ink-secondary mb-3">
               Activities on{' '}
-              {new Date(selectedDate).toLocaleDateString(undefined, {
+              {new Date(`${selectedDate}T12:00:00`).toLocaleDateString(undefined, {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
               })}
             </h4>
-            <ul className="space-y-1.5 text-sm text-stone-900/80">
+            <ul className="space-y-2 text-sm text-ink">
               {selectedActivities.map((activity) => (
                 <li
                   key={activity.id}
-                  className="flex items-center justify-between gap-3 bg-white/50 rounded-lg px-3 py-1.5"
+                  className="flex items-center justify-between gap-3 bg-paper rounded-xl border border-paper-border px-4 py-2.5"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-base shrink-0">
                       {getEmojiForSport(activity.sportType)}
                     </span>
-                    <span className="font-medium truncate max-w-[12rem]">
+                    <span className="font-medium truncate">
                       {activity.name}
                     </span>
                   </div>
-                  <span className="text-xs text-stone-900/60 tabular-nums">
+                  <span className="font-mono text-xs text-ink-secondary tabular-nums shrink-0">
                     {formatDuration(activity.movingTimeSeconds)}
                   </span>
                 </li>
@@ -206,12 +217,11 @@ export default function TrainingCalendar({ daily }: TrainingCalendarProps) {
             </ul>
           </div>
         ) : (
-          <p className="text-sm text-stone-900/50">
-            Select a day to see activity name and duration.
+          <p className="font-mono text-xs text-ink-muted">
+            Select a day to inspect logged sessions and duration.
           </p>
         )}
       </div>
     </div>
   );
 }
-
